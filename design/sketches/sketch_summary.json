@@ -1,0 +1,27 @@
+{
+ "counties": 3144,
+ "adults": 262083034,
+ "ky_pa_adults": 13841937,
+ "ghlth_present": 2957,
+ "ghlth_suppressed": 1,
+ "ghlth_unstable_sketch": 149,
+ "raw_stops": [
+  "#7A3BEE",
+  "#8F5BF3",
+  "#A47CF6",
+  "#BA9DF9",
+  "#CFBFFB",
+  "#E5DFFD",
+  "#FFFFFF"
+ ],
+ "smooth_stops": [
+  "#267267",
+  "#2F897B",
+  "#39A293",
+  "#45BFAD",
+  "#66DBC8",
+  "#BFECE3",
+  "#FFFFFF"
+ ],
+ "sketch_shrink_max_pp": 7.49715086046654
+}
