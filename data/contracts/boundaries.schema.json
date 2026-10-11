@@ -1,0 +1,139 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "bbox": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 4,
+   "minItems": 4,
+   "type": "array"
+  },
+  "decimals": {
+   "type": "integer"
+  },
+  "excluded": {
+   "type": "string"
+  },
+  "feature_count": {
+   "const": 3144
+  },
+  "fips": {
+   "items": {
+    "pattern": "^[0-9]{5}$",
+    "type": "string"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "format": {
+   "const": "geojson-quantized-lonlat"
+  },
+  "geometry": {
+   "additionalProperties": true,
+   "properties": {
+    "features": {
+     "items": {
+      "additionalProperties": true,
+      "properties": {
+       "geometry": {
+        "additionalProperties": true,
+        "properties": {
+         "coordinates": {
+          "type": "array"
+         },
+         "type": {
+          "enum": [
+           "Polygon",
+           "MultiPolygon"
+          ]
+         }
+        },
+        "required": [
+         "type",
+         "coordinates"
+        ],
+        "type": "object"
+       },
+       "properties": {
+        "additionalProperties": true,
+        "properties": {
+         "fips": {
+          "pattern": "^[0-9]{5}$",
+          "type": "string"
+         }
+        },
+        "required": [
+         "fips"
+        ],
+        "type": "object"
+       },
+       "type": {
+        "const": "Feature"
+       }
+      },
+      "required": [
+       "type",
+       "properties",
+       "geometry"
+      ],
+      "type": "object"
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "type": {
+     "const": "FeatureCollection"
+    }
+   },
+   "required": [
+    "type",
+    "features"
+   ],
+   "type": "object"
+  },
+  "projection": {
+   "type": "string"
+  },
+  "resolution": {
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "source": {
+   "type": "string"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "vintage": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "source",
+  "vintage",
+  "resolution",
+  "projection",
+  "excluded",
+  "bbox",
+  "feature_count",
+  "format",
+  "decimals",
+  "fips",
+  "geometry"
+ ],
+ "title": "boundaries",
+ "type": "object"
+}

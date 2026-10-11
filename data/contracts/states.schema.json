@@ -1,0 +1,2760 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "abbr": {
+   "items": {
+    "pattern": "^[A-Z]{2}$",
+    "type": "string"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_assigned_to_county": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_certified": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_federal_unclassified": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_general_acute": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_general_acute_per_1000": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_per_1000": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_per_1000_denominator": {
+   "type": "string"
+  },
+  "beds_specialty": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_total": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "beds_unassigned_to_county": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "counties": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "fips": {
+   "items": {
+    "pattern": "^[0-9]{2}$",
+    "type": "string"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "hospitals": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "n": {
+   "const": 51
+  },
+  "name": {
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "nhsn": {
+   "additionalProperties": true,
+   "properties": {
+    "beds": {
+     "items": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "hospitals_reporting_beds": {
+     "items": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "icu_beds": {
+     "items": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "icu_occupied": {
+     "items": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "occupied": {
+     "items": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "pct_occupied": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "pos_to_nhsn_beds_ratio": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 51,
+     "minItems": 51,
+     "type": "array"
+    },
+    "week": {
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "week",
+    "beds",
+    "occupied",
+    "pct_occupied",
+    "icu_beds",
+    "icu_occupied",
+    "hospitals_reporting_beds",
+    "pos_to_nhsn_beds_ratio"
+   ],
+   "type": "object"
+  },
+  "pop_pep2025": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "pop_places": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "rollup": {
+   "additionalProperties": true,
+   "properties": {
+    "age_adjusted_wmean": {
+     "additionalProperties": true,
+     "properties": {
+      "ACCESS2": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "ARTHRITIS": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "BINGE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "BPHIGH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "BPMED": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CANCER": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CASTHMA": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CHD": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CHECKUP": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CHOLSCREEN": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "COGNITION": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "COLON_SCREEN": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "COPD": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CSMOKING": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DENTAL": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DEPRESSION": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DIABETES": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DISABILITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "EMOTIONSPT": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "FOODINSECU": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "FOODSTAMP": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "GHLTH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "HEARING": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "HIGHCHOL": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "HOUSINSECU": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "INDEPLIVE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "LACKTRPT": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "LONELINESS": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "LPA": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "MAMMOUSE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "MHLTH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "MOBILITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "OBESITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "PHLTH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "SELFCARE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "SHUTUTILITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "SLEEP": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "STROKE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "TEETHLOST": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "VISION": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "ACCESS2",
+      "ARTHRITIS",
+      "BINGE",
+      "BPHIGH",
+      "BPMED",
+      "CANCER",
+      "CASTHMA",
+      "CHD",
+      "CHECKUP",
+      "CHOLSCREEN",
+      "COGNITION",
+      "COLON_SCREEN",
+      "COPD",
+      "CSMOKING",
+      "DENTAL",
+      "DEPRESSION",
+      "DIABETES",
+      "DISABILITY",
+      "EMOTIONSPT",
+      "FOODINSECU",
+      "FOODSTAMP",
+      "GHLTH",
+      "HEARING",
+      "HIGHCHOL",
+      "HOUSINSECU",
+      "INDEPLIVE",
+      "LACKTRPT",
+      "LONELINESS",
+      "LPA",
+      "MAMMOUSE",
+      "MHLTH",
+      "MOBILITY",
+      "OBESITY",
+      "PHLTH",
+      "SELFCARE",
+      "SHUTUTILITY",
+      "SLEEP",
+      "STROKE",
+      "TEETHLOST",
+      "VISION"
+     ],
+     "type": "object"
+    },
+    "crude": {
+     "additionalProperties": true,
+     "properties": {
+      "ACCESS2": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "ARTHRITIS": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "BINGE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "BPHIGH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "BPMED": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CANCER": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CASTHMA": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CHD": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CHECKUP": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CHOLSCREEN": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "COGNITION": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "COLON_SCREEN": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "COPD": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "CSMOKING": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DENTAL": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DEPRESSION": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DIABETES": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "DISABILITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "EMOTIONSPT": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "FOODINSECU": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "FOODSTAMP": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "GHLTH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "HEARING": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "HIGHCHOL": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "HOUSINSECU": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "INDEPLIVE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "LACKTRPT": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "LONELINESS": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "LPA": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "MAMMOUSE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "MHLTH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "MOBILITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "OBESITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "PHLTH": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "SELFCARE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "SHUTUTILITY": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "SLEEP": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "STROKE": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "TEETHLOST": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      },
+      "VISION": {
+       "additionalProperties": true,
+       "properties": {
+        "coverage": {
+         "items": {
+          "type": "number"
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        },
+        "value": {
+         "items": {
+          "type": [
+           "number",
+           "null"
+          ]
+         },
+         "maxItems": 51,
+         "minItems": 51,
+         "type": "array"
+        }
+       },
+       "required": [
+        "value",
+        "coverage"
+       ],
+       "type": "object"
+      }
+     },
+     "required": [
+      "ACCESS2",
+      "ARTHRITIS",
+      "BINGE",
+      "BPHIGH",
+      "BPMED",
+      "CANCER",
+      "CASTHMA",
+      "CHD",
+      "CHECKUP",
+      "CHOLSCREEN",
+      "COGNITION",
+      "COLON_SCREEN",
+      "COPD",
+      "CSMOKING",
+      "DENTAL",
+      "DEPRESSION",
+      "DIABETES",
+      "DISABILITY",
+      "EMOTIONSPT",
+      "FOODINSECU",
+      "FOODSTAMP",
+      "GHLTH",
+      "HEARING",
+      "HIGHCHOL",
+      "HOUSINSECU",
+      "INDEPLIVE",
+      "LACKTRPT",
+      "LONELINESS",
+      "LPA",
+      "MAMMOUSE",
+      "MHLTH",
+      "MOBILITY",
+      "OBESITY",
+      "PHLTH",
+      "SELFCARE",
+      "SHUTUTILITY",
+      "SLEEP",
+      "STROKE",
+      "TEETHLOST",
+      "VISION"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "crude",
+    "age_adjusted_wmean"
+   ],
+   "type": "object"
+  },
+  "rollup_measure_ids": {
+   "items": {
+    "enum": [
+     "ACCESS2",
+     "ARTHRITIS",
+     "BINGE",
+     "BPHIGH",
+     "BPMED",
+     "CANCER",
+     "CASTHMA",
+     "CHD",
+     "CHECKUP",
+     "CHOLSCREEN",
+     "COGNITION",
+     "COLON_SCREEN",
+     "COPD",
+     "CSMOKING",
+     "DENTAL",
+     "DEPRESSION",
+     "DIABETES",
+     "DISABILITY",
+     "EMOTIONSPT",
+     "FOODINSECU",
+     "FOODSTAMP",
+     "GHLTH",
+     "HEARING",
+     "HIGHCHOL",
+     "HOUSINSECU",
+     "INDEPLIVE",
+     "LACKTRPT",
+     "LONELINESS",
+     "LPA",
+     "MAMMOUSE",
+     "MHLTH",
+     "MOBILITY",
+     "OBESITY",
+     "PHLTH",
+     "SELFCARE",
+     "SHUTUTILITY",
+     "SLEEP",
+     "STROKE",
+     "TEETHLOST",
+     "VISION"
+    ]
+   },
+   "maxItems": 40,
+   "minItems": 40,
+   "type": "array"
+  },
+  "rollup_note": {
+   "type": "string"
+  },
+  "rollup_weight": {
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "n",
+  "abbr",
+  "fips",
+  "name",
+  "counties",
+  "pop_pep2025",
+  "pop_places",
+  "hospitals",
+  "beds_total",
+  "beds_general_acute",
+  "beds_specialty",
+  "beds_federal_unclassified",
+  "beds_certified",
+  "beds_assigned_to_county",
+  "beds_unassigned_to_county",
+  "beds_per_1000",
+  "beds_general_acute_per_1000",
+  "beds_per_1000_denominator",
+  "nhsn",
+  "rollup_measure_ids",
+  "rollup",
+  "rollup_weight",
+  "rollup_note"
+ ],
+ "title": "states",
+ "type": "object"
+}

@@ -1,0 +1,295 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "measures": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "category": {
+      "type": "string"
+     },
+     "category_id": {
+      "type": "string"
+     },
+     "distribution": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "additionalProperties": true,
+        "properties": {
+         "deciles": {
+          "items": {
+           "type": "number"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+         },
+         "max": {
+          "type": "number"
+         },
+         "median": {
+          "type": "number"
+         },
+         "min": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "min",
+         "max",
+         "median",
+         "deciles"
+        ],
+        "type": "object"
+       },
+       "crude": {
+        "additionalProperties": true,
+        "properties": {
+         "deciles": {
+          "items": {
+           "type": "number"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+         },
+         "max": {
+          "type": "number"
+         },
+         "median": {
+          "type": "number"
+         },
+         "min": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "min",
+         "max",
+         "median",
+         "deciles"
+        ],
+        "type": "object"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
+     "eb": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "additionalProperties": true,
+        "properties": {
+         "max_shrinkage": {
+          "type": "number"
+         },
+         "mean_shrinkage": {
+          "type": "number"
+         },
+         "tau": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "tau",
+         "mean_shrinkage",
+         "max_shrinkage"
+        ],
+        "type": "object"
+       },
+       "crude": {
+        "additionalProperties": true,
+        "properties": {
+         "max_shrinkage": {
+          "type": "number"
+         },
+         "mean_shrinkage": {
+          "type": "number"
+         },
+         "tau": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "tau",
+         "mean_shrinkage",
+         "max_shrinkage"
+        ],
+        "type": "object"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
+     "id": {
+      "enum": [
+       "ACCESS2",
+       "ARTHRITIS",
+       "BINGE",
+       "BPHIGH",
+       "BPMED",
+       "CANCER",
+       "CASTHMA",
+       "CHD",
+       "CHECKUP",
+       "CHOLSCREEN",
+       "COGNITION",
+       "COLON_SCREEN",
+       "COPD",
+       "CSMOKING",
+       "DENTAL",
+       "DEPRESSION",
+       "DIABETES",
+       "DISABILITY",
+       "EMOTIONSPT",
+       "FOODINSECU",
+       "FOODSTAMP",
+       "GHLTH",
+       "HEARING",
+       "HIGHCHOL",
+       "HOUSINSECU",
+       "INDEPLIVE",
+       "LACKTRPT",
+       "LONELINESS",
+       "LPA",
+       "MAMMOUSE",
+       "MHLTH",
+       "MOBILITY",
+       "OBESITY",
+       "PHLTH",
+       "SELFCARE",
+       "SHUTUTILITY",
+       "SLEEP",
+       "STROKE",
+       "TEETHLOST",
+       "VISION"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "n_not_published": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "type": "integer"
+       },
+       "crude": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
+     "n_published": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "type": "integer"
+       },
+       "crude": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
+     "n_suppressed": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "type": "integer"
+       },
+       "crude": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
+     "polarity": {
+      "enum": [
+       "higher_is_adverse",
+       "higher_is_beneficial",
+       "neutral"
+      ]
+     },
+     "short_label": {
+      "type": "string"
+     },
+     "states_not_published": {
+      "items": {
+       "pattern": "^[A-Z]{2}$",
+       "type": "string"
+      },
+      "type": "array"
+     },
+     "unit": {
+      "const": "%"
+     },
+     "year": {
+      "enum": [
+       2022,
+       2023
+      ]
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "short_label",
+     "category_id",
+     "category",
+     "year",
+     "unit",
+     "polarity",
+     "n_published",
+     "n_suppressed",
+     "n_not_published",
+     "distribution",
+     "eb",
+     "states_not_published"
+    ],
+    "type": "object"
+   },
+   "minItems": 40,
+   "type": "array"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "measures"
+ ],
+ "title": "measures",
+ "type": "object"
+}

@@ -1,0 +1,348 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "age_adjusted": {
+   "additionalProperties": true,
+   "properties": {
+    "n": {
+     "items": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 40,
+      "minItems": 40,
+      "type": "array"
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    },
+    "rho": {
+     "items": {
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "maxItems": 40,
+      "minItems": 40,
+      "type": "array"
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    }
+   },
+   "required": [
+    "rho",
+    "n"
+   ],
+   "type": "object"
+  },
+  "beds": {
+   "additionalProperties": true,
+   "properties": {
+    "age_adjusted": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    },
+    "crude": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    },
+    "definition": {
+     "type": "string"
+    },
+    "n_age_adjusted": {
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    },
+    "n_crude": {
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    },
+    "note": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "definition",
+    "crude",
+    "age_adjusted",
+    "n_crude",
+    "n_age_adjusted",
+    "note"
+   ],
+   "type": "object"
+  },
+  "crude": {
+   "additionalProperties": true,
+   "properties": {
+    "n": {
+     "items": {
+      "items": {
+       "type": "integer"
+      },
+      "maxItems": 40,
+      "minItems": 40,
+      "type": "array"
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    },
+    "rho": {
+     "items": {
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "maxItems": 40,
+      "minItems": 40,
+      "type": "array"
+     },
+     "maxItems": 40,
+     "minItems": 40,
+     "type": "array"
+    }
+   },
+   "required": [
+    "rho",
+    "n"
+   ],
+   "type": "object"
+  },
+  "measure_ids": {
+   "items": {
+    "enum": [
+     "ACCESS2",
+     "ARTHRITIS",
+     "BINGE",
+     "BPHIGH",
+     "BPMED",
+     "CANCER",
+     "CASTHMA",
+     "CHD",
+     "CHECKUP",
+     "CHOLSCREEN",
+     "COGNITION",
+     "COLON_SCREEN",
+     "COPD",
+     "CSMOKING",
+     "DENTAL",
+     "DEPRESSION",
+     "DIABETES",
+     "DISABILITY",
+     "EMOTIONSPT",
+     "FOODINSECU",
+     "FOODSTAMP",
+     "GHLTH",
+     "HEARING",
+     "HIGHCHOL",
+     "HOUSINSECU",
+     "INDEPLIVE",
+     "LACKTRPT",
+     "LONELINESS",
+     "LPA",
+     "MAMMOUSE",
+     "MHLTH",
+     "MOBILITY",
+     "OBESITY",
+     "PHLTH",
+     "SELFCARE",
+     "SHUTUTILITY",
+     "SLEEP",
+     "STROKE",
+     "TEETHLOST",
+     "VISION"
+    ]
+   },
+   "maxItems": 40,
+   "minItems": 40,
+   "type": "array"
+  },
+  "method": {
+   "type": "string"
+  },
+  "model_inputs_caveat": {
+   "type": "string"
+  },
+  "not_causal": {
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "top_pairs": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "a": {
+      "enum": [
+       "ACCESS2",
+       "ARTHRITIS",
+       "BINGE",
+       "BPHIGH",
+       "BPMED",
+       "CANCER",
+       "CASTHMA",
+       "CHD",
+       "CHECKUP",
+       "CHOLSCREEN",
+       "COGNITION",
+       "COLON_SCREEN",
+       "COPD",
+       "CSMOKING",
+       "DENTAL",
+       "DEPRESSION",
+       "DIABETES",
+       "DISABILITY",
+       "EMOTIONSPT",
+       "FOODINSECU",
+       "FOODSTAMP",
+       "GHLTH",
+       "HEARING",
+       "HIGHCHOL",
+       "HOUSINSECU",
+       "INDEPLIVE",
+       "LACKTRPT",
+       "LONELINESS",
+       "LPA",
+       "MAMMOUSE",
+       "MHLTH",
+       "MOBILITY",
+       "OBESITY",
+       "PHLTH",
+       "SELFCARE",
+       "SHUTUTILITY",
+       "SLEEP",
+       "STROKE",
+       "TEETHLOST",
+       "VISION"
+      ]
+     },
+     "b": {
+      "enum": [
+       "ACCESS2",
+       "ARTHRITIS",
+       "BINGE",
+       "BPHIGH",
+       "BPMED",
+       "CANCER",
+       "CASTHMA",
+       "CHD",
+       "CHECKUP",
+       "CHOLSCREEN",
+       "COGNITION",
+       "COLON_SCREEN",
+       "COPD",
+       "CSMOKING",
+       "DENTAL",
+       "DEPRESSION",
+       "DIABETES",
+       "DISABILITY",
+       "EMOTIONSPT",
+       "FOODINSECU",
+       "FOODSTAMP",
+       "GHLTH",
+       "HEARING",
+       "HIGHCHOL",
+       "HOUSINSECU",
+       "INDEPLIVE",
+       "LACKTRPT",
+       "LONELINESS",
+       "LPA",
+       "MAMMOUSE",
+       "MHLTH",
+       "MOBILITY",
+       "OBESITY",
+       "PHLTH",
+       "SELFCARE",
+       "SHUTUTILITY",
+       "SLEEP",
+       "STROKE",
+       "TEETHLOST",
+       "VISION"
+      ]
+     },
+     "direction": {
+      "enum": [
+       "positive",
+       "negative"
+      ]
+     },
+     "n": {
+      "type": "integer"
+     },
+     "rho": {
+      "type": "number"
+     },
+     "type": {
+      "enum": [
+       "crude",
+       "age_adjusted"
+      ]
+     }
+    },
+    "required": [
+     "a",
+     "b",
+     "type",
+     "rho",
+     "n",
+     "direction"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "method",
+  "measure_ids",
+  "not_causal",
+  "model_inputs_caveat",
+  "crude",
+  "age_adjusted",
+  "top_pairs",
+  "beds"
+ ],
+ "title": "correlations",
+ "type": "object"
+}

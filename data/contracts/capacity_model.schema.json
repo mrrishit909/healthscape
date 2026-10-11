@@ -1,0 +1,262 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "assumptions": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 5,
+   "type": "array"
+  },
+  "curves": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "c": {
+      "type": "integer"
+     },
+     "p_block": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "p_wait": {
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "type": "array"
+     },
+     "rho": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array"
+     },
+     "stable": {
+      "items": {
+       "type": "boolean"
+      },
+      "type": "array"
+     },
+     "wq_over_los": {
+      "items": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "type": "array"
+     }
+    },
+    "required": [
+     "c",
+     "rho",
+     "p_wait",
+     "wq_over_los",
+     "p_block",
+     "stable"
+    ],
+    "type": "object"
+   },
+   "minItems": 4,
+   "type": "array"
+  },
+  "defaults": {
+   "additionalProperties": true,
+   "properties": {
+    "c": {
+     "minimum": 1,
+     "type": "integer"
+    },
+    "los_days": {
+     "type": "number"
+    },
+    "occupancy": {
+     "type": "number"
+    },
+    "surge": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "c",
+    "occupancy",
+    "los_days",
+    "surge"
+   ],
+   "type": "object"
+  },
+  "formulas": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 5,
+   "type": "array"
+  },
+  "hospital_size_quantiles": {
+   "additionalProperties": true,
+   "properties": {
+    "basis": {
+     "type": "string"
+    },
+    "max": {
+     "type": "number"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "p10": {
+     "type": "number"
+    },
+    "p25": {
+     "type": "number"
+    },
+    "p50": {
+     "type": "number"
+    },
+    "p75": {
+     "type": "number"
+    },
+    "p90": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "basis",
+    "n",
+    "p10",
+    "p25",
+    "p50",
+    "p75",
+    "p90",
+    "max"
+   ],
+   "type": "object"
+  },
+  "label": {
+   "const": "SIMULATED"
+  },
+  "limitations": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 3,
+   "type": "array"
+  },
+  "los_note": {
+   "type": "string"
+  },
+  "model": {
+   "const": "M/M/c (Erlang-C) with Erlang-B blocking companion"
+  },
+  "no_individual_advice": {
+   "type": "string"
+  },
+  "presets": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "basis": {
+      "type": "string"
+     },
+     "c": {
+      "type": "integer"
+     },
+     "id": {
+      "type": "string"
+     },
+     "label": {
+      "type": "string"
+     },
+     "tag": {
+      "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "label",
+     "c",
+     "basis",
+     "tag"
+    ],
+    "type": "object"
+   },
+   "minItems": 4,
+   "type": "array"
+  },
+  "scale_note": {
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "state_baseline_occupancy": {
+   "additionalProperties": true,
+   "properties": {
+    "abbr": {
+     "items": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "note": {
+     "type": "string"
+    },
+    "pct_occupied": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "type": "array"
+    },
+    "week": {
+     "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "week",
+    "abbr",
+    "pct_occupied",
+    "note"
+   ],
+   "type": "object"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "label",
+  "model",
+  "formulas",
+  "assumptions",
+  "limitations",
+  "no_individual_advice",
+  "defaults",
+  "scale_note",
+  "los_note",
+  "hospital_size_quantiles",
+  "presets",
+  "state_baseline_occupancy",
+  "curves"
+ ],
+ "title": "capacity_model",
+ "type": "object"
+}

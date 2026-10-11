@@ -1,0 +1,456 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "all_passed": {
+   "type": "boolean"
+  },
+  "checks": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "description": {
+      "type": "string"
+     },
+     "detail": {
+      "type": "string"
+     },
+     "expected": {},
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "exact",
+       "approximate",
+       "drift",
+       "coverage"
+      ]
+     },
+     "observed": {},
+     "passed": {
+      "type": "boolean"
+     },
+     "tolerance": {}
+    },
+    "required": [
+     "id",
+     "description",
+     "kind",
+     "passed",
+     "detail"
+    ],
+    "type": "object"
+   },
+   "minItems": 10,
+   "type": "array"
+  },
+  "join_ledger": {
+   "additionalProperties": true,
+   "properties": {
+    "boundary_features": {
+     "type": "integer"
+    },
+    "boundary_non_state_dropped": {
+     "type": "integer"
+    },
+    "matched_places_boundary": {
+     "type": "integer"
+    },
+    "matched_places_pep": {
+     "type": "integer"
+    },
+    "pep_counties": {
+     "type": "integer"
+    },
+    "places_county_locations": {
+     "type": "integer"
+    },
+    "places_locations": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "places_locations",
+    "places_county_locations",
+    "pep_counties",
+    "boundary_features",
+    "boundary_non_state_dropped",
+    "matched_places_pep",
+    "matched_places_boundary"
+   ],
+   "type": "object"
+  },
+  "national_rollup": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "county_wmean_crude": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "diff_pp": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "measure_id": {
+      "enum": [
+       "ACCESS2",
+       "ARTHRITIS",
+       "BINGE",
+       "BPHIGH",
+       "BPMED",
+       "CANCER",
+       "CASTHMA",
+       "CHD",
+       "CHECKUP",
+       "CHOLSCREEN",
+       "COGNITION",
+       "COLON_SCREEN",
+       "COPD",
+       "CSMOKING",
+       "DENTAL",
+       "DEPRESSION",
+       "DIABETES",
+       "DISABILITY",
+       "EMOTIONSPT",
+       "FOODINSECU",
+       "FOODSTAMP",
+       "GHLTH",
+       "HEARING",
+       "HIGHCHOL",
+       "HOUSINSECU",
+       "INDEPLIVE",
+       "LACKTRPT",
+       "LONELINESS",
+       "LPA",
+       "MAMMOUSE",
+       "MHLTH",
+       "MOBILITY",
+       "OBESITY",
+       "PHLTH",
+       "SELFCARE",
+       "SHUTUTILITY",
+       "SLEEP",
+       "STROKE",
+       "TEETHLOST",
+       "VISION"
+      ]
+     },
+     "scope": {
+      "type": "string"
+     },
+     "tolerance_pp": {
+      "type": "number"
+     },
+     "us_row_age_adjusted": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "us_row_crude": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "within_tolerance": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "measure_id",
+     "us_row_crude",
+     "us_row_age_adjusted",
+     "county_wmean_crude",
+     "diff_pp",
+     "scope",
+     "tolerance_pp",
+     "within_tolerance"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "nhsn_vs_pos": {
+   "additionalProperties": true,
+   "properties": {
+    "median_ratio": {
+     "type": "number"
+    },
+    "n_states": {
+     "type": "integer"
+    },
+    "note": {
+     "type": "string"
+    },
+    "p05": {
+     "type": "number"
+    },
+    "p95": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "median_ratio",
+    "p05",
+    "p95",
+    "n_states",
+    "note"
+   ],
+   "type": "object"
+  },
+  "not_published_ledger": {
+   "additionalProperties": true,
+   "properties": {
+    "counties": {
+     "type": "integer"
+    },
+    "measures_year_2023": {
+     "type": "integer"
+    },
+    "note": {
+     "type": "string"
+    },
+    "states": {
+     "items": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "states",
+    "counties",
+    "measures_year_2023",
+    "note"
+   ],
+   "type": "object"
+  },
+  "population_drift": {
+   "additionalProperties": true,
+   "properties": {
+    "max_abs_pct": {
+     "type": "number"
+    },
+    "median_pct": {
+     "type": "number"
+    },
+    "n": {
+     "type": "integer"
+    },
+    "n_over_5pct": {
+     "type": "integer"
+    },
+    "note": {
+     "type": "string"
+    },
+    "p05_pct": {
+     "type": "number"
+    },
+    "p95_pct": {
+     "type": "number"
+    },
+    "pep_column": {
+     "type": "string"
+    },
+    "total_pep": {
+     "type": "integer"
+    },
+    "total_places": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "pep_column",
+    "n",
+    "median_pct",
+    "p05_pct",
+    "p95_pct",
+    "max_abs_pct",
+    "n_over_5pct",
+    "total_places",
+    "total_pep",
+    "note"
+   ],
+   "type": "object"
+  },
+  "pos_bed_ledger": {
+   "additionalProperties": true,
+   "properties": {
+    "active_hospitals": {
+     "type": "integer"
+    },
+    "assigned_to_county_beds": {
+     "type": "integer"
+    },
+    "assigned_to_county_hospitals": {
+     "type": "integer"
+    },
+    "excluded_foreign": {
+     "type": "integer"
+    },
+    "excluded_foreign_beds": {
+     "type": "integer"
+    },
+    "excluded_territories": {
+     "type": "integer"
+    },
+    "excluded_territory_beds": {
+     "type": "integer"
+    },
+    "hospital_rows": {
+     "type": "integer"
+    },
+    "in_scope_beds": {
+     "type": "integer"
+    },
+    "in_scope_hospitals": {
+     "type": "integer"
+    },
+    "multi_ccn_address_beds": {
+     "type": "integer"
+    },
+    "multi_ccn_address_groups": {
+     "type": "integer"
+    },
+    "null_bed_hospitals": {
+     "type": "integer"
+    },
+    "remapped_fips": {
+     "type": "integer"
+    },
+    "rows_in": {
+     "type": "integer"
+    },
+    "transplant_zero_bed_rows": {
+     "type": "integer"
+    },
+    "unassigned_beds": {
+     "type": "integer"
+    },
+    "unassigned_hospitals": {
+     "type": "integer"
+    },
+    "unassigned_reasons": {
+     "items": {
+      "additionalProperties": true,
+      "properties": {
+       "beds": {
+        "type": "integer"
+       },
+       "hospitals": {
+        "type": "integer"
+       },
+       "reason": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "reason",
+       "hospitals",
+       "beds"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "rows_in",
+    "hospital_rows",
+    "active_hospitals",
+    "excluded_foreign",
+    "excluded_foreign_beds",
+    "excluded_territories",
+    "excluded_territory_beds",
+    "in_scope_hospitals",
+    "in_scope_beds",
+    "remapped_fips",
+    "assigned_to_county_hospitals",
+    "assigned_to_county_beds",
+    "unassigned_hospitals",
+    "unassigned_beds",
+    "unassigned_reasons",
+    "null_bed_hospitals",
+    "multi_ccn_address_groups",
+    "multi_ccn_address_beds",
+    "transplant_zero_bed_rows"
+   ],
+   "type": "object"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "suppression_ledger": {
+   "additionalProperties": true,
+   "properties": {
+    "footnote": {
+     "type": "string"
+    },
+    "locations": {
+     "items": {
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "measures": {
+     "type": "integer"
+    },
+    "population": {
+     "type": "integer"
+    },
+    "rows": {
+     "type": "integer"
+    },
+    "types": {
+     "items": {
+      "enum": [
+       "crude",
+       "age_adjusted"
+      ]
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "rows",
+    "locations",
+    "measures",
+    "types",
+    "footnote",
+    "population"
+   ],
+   "type": "object"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "checks",
+  "all_passed",
+  "join_ledger",
+  "population_drift",
+  "pos_bed_ledger",
+  "suppression_ledger",
+  "not_published_ledger",
+  "national_rollup",
+  "nhsn_vs_pos"
+ ],
+ "title": "reconciliation",
+ "type": "object"
+}

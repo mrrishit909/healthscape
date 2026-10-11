@@ -1,0 +1,297 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "beds_certified": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_federal_unclassified": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_general_acute": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_general_acute_per_1000": {
+   "items": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_per_1000": {
+   "items": {
+    "type": [
+     "number",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_per_1000_denominator": {
+   "type": "string"
+  },
+  "beds_specialty": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_status": {
+   "items": {
+    "enum": [
+     0,
+     1
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "beds_status_legend": {
+   "additionalProperties": true,
+   "properties": {
+    "0": {
+     "type": "string"
+    },
+    "1": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "0",
+    "1"
+   ],
+   "type": "object"
+  },
+  "beds_total": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "fips": {
+   "items": {
+    "pattern": "^[0-9]{5}$",
+    "type": "string"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "hospitals": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "lat": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "lon": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "n": {
+   "const": 3144
+  },
+  "name": {
+   "items": {
+    "type": "string"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "order": {
+   "const": "fips ascending; every per-county array in every artifact uses this index"
+  },
+  "pop18_places": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "pop_class": {
+   "items": {
+    "enum": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "pop_class_legend": {
+   "additionalProperties": true,
+   "properties": {
+    "0": {
+     "type": "string"
+    },
+    "1": {
+     "type": "string"
+    },
+    "2": {
+     "type": "string"
+    },
+    "3": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "type": "object"
+  },
+  "pop_drift_pct": {
+   "items": {
+    "type": "number"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "pop_pep2023": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "pop_pep2025": {
+   "items": {
+    "type": "integer"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "pop_places": {
+   "items": {
+    "type": [
+     "integer",
+     "null"
+    ]
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "state": {
+   "items": {
+    "pattern": "^[A-Z]{2}$",
+    "type": "string"
+   },
+   "maxItems": 3144,
+   "minItems": 3144,
+   "type": "array"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "n",
+  "order",
+  "pop_class_legend",
+  "beds_status_legend",
+  "beds_per_1000_denominator",
+  "fips",
+  "name",
+  "state",
+  "lon",
+  "lat",
+  "pop_places",
+  "pop18_places",
+  "pop_pep2023",
+  "pop_pep2025",
+  "pop_drift_pct",
+  "pop_class",
+  "beds_general_acute",
+  "beds_specialty",
+  "beds_federal_unclassified",
+  "beds_total",
+  "beds_certified",
+  "hospitals",
+  "beds_per_1000",
+  "beds_general_acute_per_1000",
+  "beds_status"
+ ],
+ "title": "counties",
+ "type": "object"
+}

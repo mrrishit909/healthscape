@@ -1,0 +1,349 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "age_adjusted": {
+   "additionalProperties": true,
+   "properties": {
+    "eb": {
+     "additionalProperties": true,
+     "properties": {
+      "sd": {
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "maxItems": 3144,
+       "minItems": 3144,
+       "type": "array"
+      },
+      "shrinkage": {
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "maxItems": 3144,
+       "minItems": 3144,
+       "type": "array"
+      },
+      "smoothed": {
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "maxItems": 3144,
+       "minItems": 3144,
+       "type": "array"
+      }
+     },
+     "required": [
+      "smoothed",
+      "shrinkage",
+      "sd"
+     ],
+     "type": "object"
+    },
+    "high": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "low": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "prior": {
+     "const": "state_weighted_mean"
+    },
+    "rank_pct": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "status": {
+     "items": {
+      "enum": [
+       0,
+       1,
+       2
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "tau2": {
+     "type": "number"
+    },
+    "value": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "wide_ci": {
+     "items": {
+      "enum": [
+       0,
+       1
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    }
+   },
+   "required": [
+    "value",
+    "low",
+    "high",
+    "status",
+    "wide_ci",
+    "eb",
+    "tau2",
+    "prior",
+    "rank_pct"
+   ],
+   "type": "object"
+  },
+  "crude": {
+   "additionalProperties": true,
+   "properties": {
+    "eb": {
+     "additionalProperties": true,
+     "properties": {
+      "sd": {
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "maxItems": 3144,
+       "minItems": 3144,
+       "type": "array"
+      },
+      "shrinkage": {
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "maxItems": 3144,
+       "minItems": 3144,
+       "type": "array"
+      },
+      "smoothed": {
+       "items": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "maxItems": 3144,
+       "minItems": 3144,
+       "type": "array"
+      }
+     },
+     "required": [
+      "smoothed",
+      "shrinkage",
+      "sd"
+     ],
+     "type": "object"
+    },
+    "high": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "low": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "prior": {
+     "const": "state_weighted_mean"
+    },
+    "rank_pct": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "status": {
+     "items": {
+      "enum": [
+       0,
+       1,
+       2
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "tau2": {
+     "type": "number"
+    },
+    "value": {
+     "items": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    },
+    "wide_ci": {
+     "items": {
+      "enum": [
+       0,
+       1
+      ]
+     },
+     "maxItems": 3144,
+     "minItems": 3144,
+     "type": "array"
+    }
+   },
+   "required": [
+    "value",
+    "low",
+    "high",
+    "status",
+    "wide_ci",
+    "eb",
+    "tau2",
+    "prior",
+    "rank_pct"
+   ],
+   "type": "object"
+  },
+  "measure_id": {
+   "enum": [
+    "ACCESS2",
+    "ARTHRITIS",
+    "BINGE",
+    "BPHIGH",
+    "BPMED",
+    "CANCER",
+    "CASTHMA",
+    "CHD",
+    "CHECKUP",
+    "CHOLSCREEN",
+    "COGNITION",
+    "COLON_SCREEN",
+    "COPD",
+    "CSMOKING",
+    "DENTAL",
+    "DEPRESSION",
+    "DIABETES",
+    "DISABILITY",
+    "EMOTIONSPT",
+    "FOODINSECU",
+    "FOODSTAMP",
+    "GHLTH",
+    "HEARING",
+    "HIGHCHOL",
+    "HOUSINSECU",
+    "INDEPLIVE",
+    "LACKTRPT",
+    "LONELINESS",
+    "LPA",
+    "MAMMOUSE",
+    "MHLTH",
+    "MOBILITY",
+    "OBESITY",
+    "PHLTH",
+    "SELFCARE",
+    "SHUTUTILITY",
+    "SLEEP",
+    "STROKE",
+    "TEETHLOST",
+    "VISION"
+   ]
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "unit": {
+   "const": "%"
+  },
+  "year": {
+   "enum": [
+    2022,
+    2023
+   ]
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "measure_id",
+  "year",
+  "unit",
+  "crude",
+  "age_adjusted"
+ ],
+ "title": "estimate",
+ "type": "object"
+}

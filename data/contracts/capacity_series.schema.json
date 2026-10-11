@@ -1,0 +1,169 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "cutoff": {
+   "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+   "type": "string"
+  },
+  "definition_note": {
+   "type": "string"
+  },
+  "dropped_geographies": {
+   "items": {
+    "type": "string"
+   },
+   "type": "array"
+  },
+  "periods": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "end": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "label": {
+      "type": "string"
+     },
+     "reporting": {
+      "enum": [
+       "mandated",
+       "voluntary"
+      ]
+     },
+     "start": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start",
+     "end",
+     "label",
+     "reporting"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "regions": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 52,
+   "type": "array"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "series": {
+   "additionalProperties": true,
+   "properties": {
+    "beds": {
+     "items": {
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "hospitals_reporting_beds": {
+     "items": {
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "icu_beds": {
+     "items": {
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "icu_occupied": {
+     "items": {
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "type": "array"
+     },
+     "type": "array"
+    },
+    "occupied": {
+     "items": {
+      "items": {
+       "type": [
+        "integer",
+        "null"
+       ]
+      },
+      "type": "array"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "beds",
+    "occupied",
+    "icu_beds",
+    "icu_occupied",
+    "hospitals_reporting_beds"
+   ],
+   "type": "object"
+  },
+  "source": {
+   "type": "string"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "weeks": {
+   "items": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": "string"
+   },
+   "minItems": 100,
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "source",
+  "cutoff",
+  "regions",
+  "weeks",
+  "periods",
+  "series",
+  "dropped_geographies",
+  "definition_note"
+ ],
+ "title": "capacity_series",
+ "type": "object"
+}

@@ -1,0 +1,164 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "algorithm": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 4,
+   "type": "array"
+  },
+  "parity_keys": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 5,
+   "type": "array"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "tolerance_abs": {
+   "type": "number"
+  },
+  "tolerance_rel": {
+   "exclusiveMinimum": 0,
+   "type": "number"
+  },
+  "vectors": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "expected": {
+      "additionalProperties": true,
+      "properties": {
+       "blocked_per_day": {
+        "type": "number"
+       },
+       "lq": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "ls": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "offered_load": {
+        "type": "number"
+       },
+       "p_block": {
+        "type": "number"
+       },
+       "p_wait": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "rho": {
+        "type": "number"
+       },
+       "stable": {
+        "type": "boolean"
+       },
+       "wq_days": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "ws_days": {
+        "type": [
+         "number",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "stable",
+       "offered_load",
+       "rho",
+       "p_wait",
+       "wq_days",
+       "ws_days",
+       "lq",
+       "ls",
+       "p_block",
+       "blocked_per_day"
+      ],
+      "type": "object"
+     },
+     "id": {
+      "type": "string"
+     },
+     "inputs": {
+      "additionalProperties": true,
+      "properties": {
+       "c": {
+        "type": "integer"
+       },
+       "lambda_per_day": {
+        "type": "number"
+       },
+       "los_days": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "c",
+       "lambda_per_day",
+       "los_days"
+      ],
+      "type": "object"
+     },
+     "kind": {
+      "enum": [
+       "closed_form",
+       "reference",
+       "unstable",
+       "large_c",
+       "littles_law"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "kind",
+     "note",
+     "inputs",
+     "expected"
+    ],
+    "type": "object"
+   },
+   "minItems": 25,
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "tolerance_rel",
+  "tolerance_abs",
+  "algorithm",
+  "parity_keys",
+  "vectors"
+ ],
+ "title": "capacity_test_vectors",
+ "type": "object"
+}
