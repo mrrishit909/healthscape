@@ -1,0 +1,78 @@
+{
+  "failures": [],
+  "files": [
+    {
+      "bytes": 53396904,
+      "id": "places",
+      "path": "data/raw/places/places_county_2025.csv",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "sha256": "2dc8d4ae93543a217973bdc2d774855134ca01d8adf00c77a082acc4b8ce3377",
+      "url": "https://data.cdc.gov/api/views/swc5-untb/rows.csv?accessType=DOWNLOAD"
+    },
+    {
+      "attribution": "Centers for Disease Control and Prevention, National Center for Chronic Disease Prevention and Health Promotion, Division of Population Health",
+      "bytes": 38893,
+      "id": "places_view",
+      "licence_id": "PUBLIC_DOMAIN",
+      "path": "data/raw/places/swc5-untb.view.json",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "rows_updated_at": "2025-12-04T10:35:06Z",
+      "sha256": "3c91632f29ae521661d483a9113c51a00f1c6002d3a9cd2c13c7527aa0514d4b",
+      "url": "https://data.cdc.gov/api/views/swc5-untb.json"
+    },
+    {
+      "bytes": 2071735,
+      "id": "pep",
+      "path": "data/raw/pep/co-est2025-alldata.csv",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "sha256": "4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+    },
+    {
+      "bytes": 30195693,
+      "id": "pos",
+      "licence_evidence": "data.cms.gov catalog https://data.cms.gov/data.json, dataset 'Provider of Services File - Quality Improvement and Evaluation System : 2026-04-01', distribution.license = https://www.usa.gov/government-works (read 2026-10-11; not a CMS reuse-policy page)",
+      "path": "data/raw/pos/Hospital_and_other.DATA.Q2_2026.csv",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "sha256": "bcfb9c680f02fdc05a4c82b90e434ad96bb52ea0a1f04eb424bb3dad5a9ffe3d",
+      "url": "https://data.cms.gov/sites/default/files/2026-07/7780b4e3-4c4b-4811-8884-65ca23b7a4e8/Hospital_and_other.DATA.Q2_2026.csv"
+    },
+    {
+      "bytes": 6141361,
+      "id": "pos_layout",
+      "note": "MAR23 layout edition; older than the data",
+      "path": "data/raw/pos/layout.pdf",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "sha256": "08291e4cd5d0221b1201d48be1d58a916af9ea4b608b90c4ebc5ae450ef1f4b7",
+      "url": "https://data.cms.gov/sites/default/files/2023-07/0ca58d5d-7914-4532-b22d-41741d3e6151/P.QWB.POSQ.OTHER.LAYOUT.MAR23.pdf"
+    },
+    {
+      "bytes": 24578284,
+      "id": "nhsn",
+      "path": "data/raw/nhsn/nhsn.csv",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "sha256": "cdbde5be30e3ae2fa57deb323da68d0364ebb43ea5dcc3b5f88987fbcd979ebc",
+      "url": "https://data.cdc.gov/api/views/ua7e-t2fy/rows.csv?accessType=DOWNLOAD"
+    },
+    {
+      "attribution": "CDC Division of Healthcare Quality Promotion (DHQP) Surveillance Branch, National Healthcare Safety Network (NHSN)",
+      "bytes": 641992,
+      "id": "nhsn_view",
+      "licence_id": "USGOV_WORKS",
+      "path": "data/raw/nhsn/ua7e-t2fy.view.json",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "rows_updated_at": "2026-10-09T14:09:00Z",
+      "sha256": "61c11d25573cc4cfb1fb0f35de11fb2c3540fa620d4ad623028e2266a33e5c5c",
+      "url": "https://data.cdc.gov/api/views/ua7e-t2fy.json"
+    },
+    {
+      "bytes": 900230,
+      "id": "geo",
+      "path": "data/raw/geo/cb_2024_us_county_20m.zip",
+      "retrieved_at": "2026-10-11T06:55:16Z",
+      "sha256": "c9a54fd95422436b8822e0b070a45a9bc3de08eb13f943cdba66e7a9c2a135ff",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_20m.zip"
+    }
+  ],
+  "retrieved_at": "2026-10-11T06:55:16Z"
+}

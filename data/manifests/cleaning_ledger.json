@@ -1,0 +1,120 @@
+{
+  "steps": [
+    {
+      "dropped": 80,
+      "reason": "LocationID 59 = US national row; kept separately for reconciliation only",
+      "rows_in": 229298,
+      "rows_out": 229218,
+      "source": "places",
+      "step": "places_drop_national_row",
+      "us_rows": 80
+    },
+    {
+      "counties": 3144,
+      "dropped": 0,
+      "reason": "typed crude / age_adjusted; unit check; unique key; null<=>'*'; value within limits",
+      "rows_by_type": {
+        "age_adjusted": 114609,
+        "crude": 114609
+      },
+      "rows_in": 229218,
+      "rows_out": 229218,
+      "source": "places",
+      "step": "places_typed",
+      "suppressed_locations": [
+        "48301"
+      ],
+      "suppressed_rows": 66
+    },
+    {
+      "counties": 3144,
+      "dropped": 0,
+      "reason": "kept SUMLEV 050 (county) and 040 (state); the file has no other levels",
+      "rows_in": 3195,
+      "rows_out": 3195,
+      "source": "pep",
+      "states": 51,
+      "step": "pep_levels"
+    },
+    {
+      "dropped": 38018,
+      "pos_ledger": {
+        "active_hospitals": 7031,
+        "assigned_to_county_beds": 1091521,
+        "assigned_to_county_hospitals": 6620,
+        "excluded_foreign": 270,
+        "excluded_foreign_beds": 58149,
+        "excluded_territories": 72,
+        "excluded_territory_beds": 13406,
+        "hospital_rows": 13566,
+        "in_scope_beds": 1105190,
+        "in_scope_hospitals": 6689,
+        "multi_ccn_address_beds": 73212,
+        "multi_ccn_address_groups": 116,
+        "null_bed_hospitals": 6,
+        "remapped_fips": 1,
+        "rows_in": 44707,
+        "transplant_zero_bed_rows": 231,
+        "unassigned_beds": 13669,
+        "unassigned_hospitals": 69,
+        "unassigned_reasons": [
+          {
+            "beds": 10500,
+            "hospitals": 47,
+            "reason": "CT legacy county codes (09001-09015) vs planning regions"
+          },
+          {
+            "beds": 3038,
+            "hospitals": 14,
+            "reason": "FIPS county code missing"
+          },
+          {
+            "beds": 131,
+            "hospitals": 8,
+            "reason": "county code not in the 3,144-county set (other)"
+          }
+        ]
+      },
+      "reason": "kept PRVDR_CTGRY_CD 01 (hospital) with PGM_TRMNTN_CD 00 (active); dropped foreign (CN, MX) and US territories",
+      "rows_in": 44707,
+      "rows_out": 6689,
+      "source": "pos",
+      "step": "pos_scope"
+    },
+    {
+      "dropped": 4830,
+      "dropped_geographies": [
+        "AS",
+        "GU",
+        "MP",
+        "PR",
+        "Region 1",
+        "Region 10",
+        "Region 2",
+        "Region 3",
+        "Region 4",
+        "Region 5",
+        "Region 6",
+        "Region 7",
+        "Region 8",
+        "Region 9",
+        "VI"
+      ],
+      "null_beds_rows": 23,
+      "reason": "kept 50 states + DC + USA, weeks <= 2026-10-03",
+      "rows_in": 21574,
+      "rows_out": 16744,
+      "source": "nhsn",
+      "step": "nhsn_scope",
+      "weeks": 322
+    },
+    {
+      "dropped": 78,
+      "reason": "dropped Puerto Rico / territories (PLACES does not cover them)",
+      "rows_in": 3222,
+      "rows_out": 3144,
+      "source": "geo",
+      "step": "geo_scope"
+    }
+  ]
+}
