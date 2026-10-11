@@ -30,6 +30,29 @@
    "minProperties": 25,
    "type": "object"
   },
+  "records": {
+   "additionalProperties": {
+    "additionalProperties": true,
+    "properties": {
+     "note": {
+      "type": "string"
+     },
+     "tag": {
+      "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+      "type": "string"
+     },
+     "value": {}
+    },
+    "required": [
+     "value",
+     "tag",
+     "note"
+    ],
+    "type": "object"
+   },
+   "minProperties": 5,
+   "type": "object"
+  },
   "schema_version": {
    "const": "v1"
   },
@@ -45,7 +68,8 @@
  "required": [
   "schema_version",
   "tags",
-  "facts"
+  "facts",
+  "records"
  ],
  "title": "facts",
  "type": "object"

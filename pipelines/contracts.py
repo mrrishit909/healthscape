@@ -64,6 +64,8 @@ SCHEMAS["meta"] = top("meta", {
     "counts": obj({"counties": I, "states": I, "measures": I, "measure_year_2023": I, "measure_year_2022": I}),
     "series_breaks": arr(obj({"date": DATE, "label": S})),
     "artifacts": arr(S),
+    "tag_chips": obj({k: S for k in ("places_estimate", "places_estimate_age_adjusted", "eb_smoothed", "population", "beds", "nhsn", "rollup", "correlation", "queue", "layout", "geometry")}),
+    "absence_reason": obj({"status": {"enum": ["UNVERIFIED", "VERIFIED"]}, "reason": SN, "site_text": S, "dataset_sentence": S, "checked": arr(obj({"url": S, "result": S}))}),
 })
 
 SCHEMAS["measures"] = top("measures", {"measures": arr(obj({
@@ -73,6 +75,7 @@ SCHEMAS["measures"] = top("measures", {"measures": arr(obj({
     "distribution": obj({t: obj({"min": N, "max": N, "median": N, "deciles": arr(N, 9)}) for t in TYPES}),
     "eb": obj({t: obj({"tau": N, "mean_shrinkage": N, "max_shrinkage": N}) for t in TYPES}),
     "states_not_published": arr(ST),
+    "wide_ci": obj({t: I for t in TYPES}), "ci_width_median": obj({t: N for t in TYPES}),
 }), lo=40)})
 
 COUNTY_ARRAYS = {
@@ -117,7 +120,7 @@ SCHEMAS["states"] = top("states", {
                  "icu_occupied": arr(IN_, NSTATE), "hospitals_reporting_beds": arr(IN_, NSTATE), "pos_to_nhsn_beds_ratio": arr(NN, NSTATE)}),
     "rollup_measure_ids": arr(MID, 40),
     "rollup": obj({"crude": obj({m: _roll() for m in MEASURE_IDS}), "age_adjusted_wmean": obj({m: _roll() for m in MEASURE_IDS})}),
-    "rollup_weight": S, "rollup_note": S,
+    "rollup_weight": S, "rollup_note": S, "rollup_note_required_with": arr(S, lo=1),
 })
 
 SCHEMAS["capacity_series"] = top("capacity_series", {
@@ -148,6 +151,9 @@ SCHEMAS["correlations"] = top("correlations", {
     "crude": obj({"rho": arr(arr(NN, 40), 40), "n": arr(arr(I, 40), 40)}),
     "age_adjusted": obj({"rho": arr(arr(NN, 40), 40), "n": arr(arr(I, 40), 40)}),
     "top_pairs": arr(obj({"a": MID, "b": MID, "type": RATE_TYPE, "rho": N, "n": I, "direction": {"enum": ["positive", "negative"]}})),
+    "s05_floor_n": I, "concordance_rule": S,
+    "s05_pairs": obj({t: arr(obj({"role": {"enum": ["strong_positive", "strong_negative", "near_zero"]}, "a": MID, "b": MID, "rho": N, "n": I, "median_a": N, "median_b": N,
+                                   "both_above": I, "both_below": I, "above_below": I, "below_above": I, "concordant": I, "discordant": I, "share_concordant": N}), 3) for t in TYPES}),
     "beds": obj({"definition": S, "crude": arr(NN, 40), "age_adjusted": arr(NN, 40), "n_crude": arr(I, 40), "n_age_adjusted": arr(I, 40), "note": S}),
 })
 
@@ -176,11 +182,45 @@ SCHEMAS["boundaries"] = top("boundaries", {
     "geometry": obj({"type": {"const": "FeatureCollection"}, "features": arr(obj({"type": {"const": "Feature"}, "properties": obj({"fips": FIPS}), "geometry": obj({"type": {"enum": ["Polygon", "MultiPolygon"]}, "coordinates": {"type": "array"}})}), NC)}),
 })
 
-SCHEMAS["facts"] = top("facts", {"facts": {"type": "object", "minProperties": 25, "additionalProperties": tv(), }})
+SCHEMAS["facts"] = top("facts", {"facts": {"type": "object", "minProperties": 25, "additionalProperties": tv()},
+    "records": {"type": "object", "minProperties": 5, "additionalProperties": obj({"value": {}, "tag": TAG, "note": S}, ["value", "tag", "note"])}})
 
 SCHEMAS["validation"] = top("validation", {
     "checks": arr(obj({"id": S, "description": S, "passed": B, "detail": S}), lo=10), "all_passed": B, "limitations_observed": arr(S, lo=4),
 })
+
+
+B64 = {"type": "string", "pattern": "^[A-Za-z0-9+/]*={0,2}$"}
+_lens_t = lambda: obj({"value": B64, "wide_ci": B64, "eb_delta": B64, "eb_shrinkage": B64, "deciles": arr(N, 9), "min": N, "max": N})  # noqa: E731
+SCHEMAS["lens"] = top("lens", {
+    "measure_id": MID, "year": {"enum": [2022, 2023]}, "n": {"const": NC}, "order": S, "encoding": arr(S, lo=6),
+    "crude": _lens_t(), "age_adjusted": _lens_t()})
+
+SCHEMAS["week_strip"] = top("week_strip", {
+    "source": S, "weeks": arr(DATE, 104), "abbr": arr(S, lo=52), "pct_occupied_tenths": arr(arr(IN_, 104), lo=52),
+    "beds": arr(arr(IN_, 104), lo=52), "breaks": arr(obj({"date": DATE, "label": S, "week_index": IN_, "in_window": B})),
+    "default_state": ST, "default_state_basis": S, "note": S})
+
+SCHEMAS["disc_layout"] = top("disc_layout", {
+    "binary": {"const": "disc_layout.bin"}, "endianness": {"const": "little"}, "coordinate_scale": {"const": 32767}, "unit": S,
+    "cells": {"const": NC}, "order": S, "layouts": obj({k: obj({"vertices": I, "triangles": I}) for k in ("places", "people")}), "state_outline_vertices": I,
+    "sections": arr(obj({"name": S, "dtype": {"enum": ["int16", "uint16", "uint8"]}, "offset": I, "count": I, "note": S}), lo=20),
+    "seam_classes": obj({"0": S, "1": S, "2": S}), "method": arr(S, lo=4), "weights": obj({"PLACES": S, "PEOPLE": S}),
+    "metrics": obj({k: obj({"layout": S, "tolerance_key_cells": N, "n_key_cells": I, "n_floor_cells": I, "max_rel_err_key_cells": N, "p99_rel_err_key_cells": N,
+                            "median_rel_err_key_cells": N, "max_rel_err_all_cells": N, "total_misallocation": N, "area_ratio_sum": N,
+                            "total_misallocation_vs_pure_adult_share": N, "floor_cells_max_area_ratio_vs_pure_share": N}, [
+        "layout", "tolerance_key_cells", "n_key_cells", "n_floor_cells", "max_rel_err_key_cells", "p99_rel_err_key_cells", "median_rel_err_key_cells", "max_rel_err_all_cells", "total_misallocation", "area_ratio_sum"]) for k in ("PLACES", "PEOPLE")}),
+    "shape": obj({"places": obj({"iq_max": N, "iq_median": N, "aspect_max": N, "aspect_p99": N}), "people": obj({"iq_max": N, "iq_median": N, "aspect_max": N, "aspect_p99": N, "cells_aspect_over_10": I}),
+                  "bubble_guard": obj({"definition": S, "places_cells_above_0.93": I, "people_cells_above_0.93": I})}),
+    "outline": obj({"places": obj({"rim_vertices": I, "rim_radius_min": N, "rim_radius_max": N, "outline_area_ratio": N}), "people": obj({"rim_vertices": I, "rim_radius_min": N, "rim_radius_max": N, "outline_area_ratio": N}),
+                    "polygon_sides": I, "note": S}),
+    "morph": obj({"state_outlines_shared_vertices": B, "county_cells_shared_vertices": B, "note": S}),
+    "connectivity": obj({"states_disconnected_places": arr(ST), "states_disconnected_people": arr(ST), "contiguity_slides": I, "counties_moved_from_seed_cell": I, "note": S}),
+    "quantisation_repaired_cells": obj({"places": arr(I), "people": arr(I)}),
+    "people_build": obj({"state_outline_max_rel_err": N, "fragmented_cells": I}),
+    "states": arr(obj({"abbr": ST, "fips": {"type": "string"}, "region": {"enum": [1, 2, 3, 4]}, "cells": I, "label_places": arr(N, 2), "label_people": arr(N, 2),
+                       "inscribed_radius_places": N, "inscribed_radius_people": N, "area_share_places": N, "area_share_people": N, "components_places": I, "components_people": I}), NSTATE),
+    "regions": obj({"1": S, "2": S, "3": S, "4": S})})
 
 
 def run() -> None:

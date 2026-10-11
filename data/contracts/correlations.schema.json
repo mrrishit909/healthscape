@@ -99,6 +99,9 @@
    ],
    "type": "object"
   },
+  "concordance_rule": {
+   "type": "string"
+  },
   "crude": {
    "additionalProperties": true,
    "properties": {
@@ -195,6 +198,329 @@
   },
   "not_causal": {
    "type": "string"
+  },
+  "s05_floor_n": {
+   "type": "integer"
+  },
+  "s05_pairs": {
+   "additionalProperties": true,
+   "properties": {
+    "age_adjusted": {
+     "items": {
+      "additionalProperties": true,
+      "properties": {
+       "a": {
+        "enum": [
+         "ACCESS2",
+         "ARTHRITIS",
+         "BINGE",
+         "BPHIGH",
+         "BPMED",
+         "CANCER",
+         "CASTHMA",
+         "CHD",
+         "CHECKUP",
+         "CHOLSCREEN",
+         "COGNITION",
+         "COLON_SCREEN",
+         "COPD",
+         "CSMOKING",
+         "DENTAL",
+         "DEPRESSION",
+         "DIABETES",
+         "DISABILITY",
+         "EMOTIONSPT",
+         "FOODINSECU",
+         "FOODSTAMP",
+         "GHLTH",
+         "HEARING",
+         "HIGHCHOL",
+         "HOUSINSECU",
+         "INDEPLIVE",
+         "LACKTRPT",
+         "LONELINESS",
+         "LPA",
+         "MAMMOUSE",
+         "MHLTH",
+         "MOBILITY",
+         "OBESITY",
+         "PHLTH",
+         "SELFCARE",
+         "SHUTUTILITY",
+         "SLEEP",
+         "STROKE",
+         "TEETHLOST",
+         "VISION"
+        ]
+       },
+       "above_below": {
+        "type": "integer"
+       },
+       "b": {
+        "enum": [
+         "ACCESS2",
+         "ARTHRITIS",
+         "BINGE",
+         "BPHIGH",
+         "BPMED",
+         "CANCER",
+         "CASTHMA",
+         "CHD",
+         "CHECKUP",
+         "CHOLSCREEN",
+         "COGNITION",
+         "COLON_SCREEN",
+         "COPD",
+         "CSMOKING",
+         "DENTAL",
+         "DEPRESSION",
+         "DIABETES",
+         "DISABILITY",
+         "EMOTIONSPT",
+         "FOODINSECU",
+         "FOODSTAMP",
+         "GHLTH",
+         "HEARING",
+         "HIGHCHOL",
+         "HOUSINSECU",
+         "INDEPLIVE",
+         "LACKTRPT",
+         "LONELINESS",
+         "LPA",
+         "MAMMOUSE",
+         "MHLTH",
+         "MOBILITY",
+         "OBESITY",
+         "PHLTH",
+         "SELFCARE",
+         "SHUTUTILITY",
+         "SLEEP",
+         "STROKE",
+         "TEETHLOST",
+         "VISION"
+        ]
+       },
+       "below_above": {
+        "type": "integer"
+       },
+       "both_above": {
+        "type": "integer"
+       },
+       "both_below": {
+        "type": "integer"
+       },
+       "concordant": {
+        "type": "integer"
+       },
+       "discordant": {
+        "type": "integer"
+       },
+       "median_a": {
+        "type": "number"
+       },
+       "median_b": {
+        "type": "number"
+       },
+       "n": {
+        "type": "integer"
+       },
+       "rho": {
+        "type": "number"
+       },
+       "role": {
+        "enum": [
+         "strong_positive",
+         "strong_negative",
+         "near_zero"
+        ]
+       },
+       "share_concordant": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "role",
+       "a",
+       "b",
+       "rho",
+       "n",
+       "median_a",
+       "median_b",
+       "both_above",
+       "both_below",
+       "above_below",
+       "below_above",
+       "concordant",
+       "discordant",
+       "share_concordant"
+      ],
+      "type": "object"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array"
+    },
+    "crude": {
+     "items": {
+      "additionalProperties": true,
+      "properties": {
+       "a": {
+        "enum": [
+         "ACCESS2",
+         "ARTHRITIS",
+         "BINGE",
+         "BPHIGH",
+         "BPMED",
+         "CANCER",
+         "CASTHMA",
+         "CHD",
+         "CHECKUP",
+         "CHOLSCREEN",
+         "COGNITION",
+         "COLON_SCREEN",
+         "COPD",
+         "CSMOKING",
+         "DENTAL",
+         "DEPRESSION",
+         "DIABETES",
+         "DISABILITY",
+         "EMOTIONSPT",
+         "FOODINSECU",
+         "FOODSTAMP",
+         "GHLTH",
+         "HEARING",
+         "HIGHCHOL",
+         "HOUSINSECU",
+         "INDEPLIVE",
+         "LACKTRPT",
+         "LONELINESS",
+         "LPA",
+         "MAMMOUSE",
+         "MHLTH",
+         "MOBILITY",
+         "OBESITY",
+         "PHLTH",
+         "SELFCARE",
+         "SHUTUTILITY",
+         "SLEEP",
+         "STROKE",
+         "TEETHLOST",
+         "VISION"
+        ]
+       },
+       "above_below": {
+        "type": "integer"
+       },
+       "b": {
+        "enum": [
+         "ACCESS2",
+         "ARTHRITIS",
+         "BINGE",
+         "BPHIGH",
+         "BPMED",
+         "CANCER",
+         "CASTHMA",
+         "CHD",
+         "CHECKUP",
+         "CHOLSCREEN",
+         "COGNITION",
+         "COLON_SCREEN",
+         "COPD",
+         "CSMOKING",
+         "DENTAL",
+         "DEPRESSION",
+         "DIABETES",
+         "DISABILITY",
+         "EMOTIONSPT",
+         "FOODINSECU",
+         "FOODSTAMP",
+         "GHLTH",
+         "HEARING",
+         "HIGHCHOL",
+         "HOUSINSECU",
+         "INDEPLIVE",
+         "LACKTRPT",
+         "LONELINESS",
+         "LPA",
+         "MAMMOUSE",
+         "MHLTH",
+         "MOBILITY",
+         "OBESITY",
+         "PHLTH",
+         "SELFCARE",
+         "SHUTUTILITY",
+         "SLEEP",
+         "STROKE",
+         "TEETHLOST",
+         "VISION"
+        ]
+       },
+       "below_above": {
+        "type": "integer"
+       },
+       "both_above": {
+        "type": "integer"
+       },
+       "both_below": {
+        "type": "integer"
+       },
+       "concordant": {
+        "type": "integer"
+       },
+       "discordant": {
+        "type": "integer"
+       },
+       "median_a": {
+        "type": "number"
+       },
+       "median_b": {
+        "type": "number"
+       },
+       "n": {
+        "type": "integer"
+       },
+       "rho": {
+        "type": "number"
+       },
+       "role": {
+        "enum": [
+         "strong_positive",
+         "strong_negative",
+         "near_zero"
+        ]
+       },
+       "share_concordant": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "role",
+       "a",
+       "b",
+       "rho",
+       "n",
+       "median_a",
+       "median_b",
+       "both_above",
+       "both_below",
+       "above_below",
+       "below_above",
+       "concordant",
+       "discordant",
+       "share_concordant"
+      ],
+      "type": "object"
+     },
+     "maxItems": 3,
+     "minItems": 3,
+     "type": "array"
+    }
+   },
+   "required": [
+    "crude",
+    "age_adjusted"
+   ],
+   "type": "object"
   },
   "schema_version": {
    "const": "v1"
@@ -341,6 +667,9 @@
   "crude",
   "age_adjusted",
   "top_pairs",
+  "s05_floor_n",
+  "concordance_rule",
+  "s05_pairs",
   "beds"
  ],
  "title": "correlations",

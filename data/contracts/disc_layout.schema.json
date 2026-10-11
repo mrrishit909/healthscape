@@ -1,0 +1,648 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "binary": {
+   "const": "disc_layout.bin"
+  },
+  "cells": {
+   "const": 3144
+  },
+  "connectivity": {
+   "additionalProperties": true,
+   "properties": {
+    "contiguity_slides": {
+     "type": "integer"
+    },
+    "counties_moved_from_seed_cell": {
+     "type": "integer"
+    },
+    "note": {
+     "type": "string"
+    },
+    "states_disconnected_people": {
+     "items": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+     },
+     "type": "array"
+    },
+    "states_disconnected_places": {
+     "items": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "states_disconnected_places",
+    "states_disconnected_people",
+    "contiguity_slides",
+    "counties_moved_from_seed_cell",
+    "note"
+   ],
+   "type": "object"
+  },
+  "coordinate_scale": {
+   "const": 32767
+  },
+  "endianness": {
+   "const": "little"
+  },
+  "layouts": {
+   "additionalProperties": true,
+   "properties": {
+    "people": {
+     "additionalProperties": true,
+     "properties": {
+      "triangles": {
+       "type": "integer"
+      },
+      "vertices": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "vertices",
+      "triangles"
+     ],
+     "type": "object"
+    },
+    "places": {
+     "additionalProperties": true,
+     "properties": {
+      "triangles": {
+       "type": "integer"
+      },
+      "vertices": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "vertices",
+      "triangles"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "places",
+    "people"
+   ],
+   "type": "object"
+  },
+  "method": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 4,
+   "type": "array"
+  },
+  "metrics": {
+   "additionalProperties": true,
+   "properties": {
+    "PEOPLE": {
+     "additionalProperties": true,
+     "properties": {
+      "area_ratio_sum": {
+       "type": "number"
+      },
+      "floor_cells_max_area_ratio_vs_pure_share": {
+       "type": "number"
+      },
+      "layout": {
+       "type": "string"
+      },
+      "max_rel_err_all_cells": {
+       "type": "number"
+      },
+      "max_rel_err_key_cells": {
+       "type": "number"
+      },
+      "median_rel_err_key_cells": {
+       "type": "number"
+      },
+      "n_floor_cells": {
+       "type": "integer"
+      },
+      "n_key_cells": {
+       "type": "integer"
+      },
+      "p99_rel_err_key_cells": {
+       "type": "number"
+      },
+      "tolerance_key_cells": {
+       "type": "number"
+      },
+      "total_misallocation": {
+       "type": "number"
+      },
+      "total_misallocation_vs_pure_adult_share": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "layout",
+      "tolerance_key_cells",
+      "n_key_cells",
+      "n_floor_cells",
+      "max_rel_err_key_cells",
+      "p99_rel_err_key_cells",
+      "median_rel_err_key_cells",
+      "max_rel_err_all_cells",
+      "total_misallocation",
+      "area_ratio_sum"
+     ],
+     "type": "object"
+    },
+    "PLACES": {
+     "additionalProperties": true,
+     "properties": {
+      "area_ratio_sum": {
+       "type": "number"
+      },
+      "floor_cells_max_area_ratio_vs_pure_share": {
+       "type": "number"
+      },
+      "layout": {
+       "type": "string"
+      },
+      "max_rel_err_all_cells": {
+       "type": "number"
+      },
+      "max_rel_err_key_cells": {
+       "type": "number"
+      },
+      "median_rel_err_key_cells": {
+       "type": "number"
+      },
+      "n_floor_cells": {
+       "type": "integer"
+      },
+      "n_key_cells": {
+       "type": "integer"
+      },
+      "p99_rel_err_key_cells": {
+       "type": "number"
+      },
+      "tolerance_key_cells": {
+       "type": "number"
+      },
+      "total_misallocation": {
+       "type": "number"
+      },
+      "total_misallocation_vs_pure_adult_share": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "layout",
+      "tolerance_key_cells",
+      "n_key_cells",
+      "n_floor_cells",
+      "max_rel_err_key_cells",
+      "p99_rel_err_key_cells",
+      "median_rel_err_key_cells",
+      "max_rel_err_all_cells",
+      "total_misallocation",
+      "area_ratio_sum"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "PLACES",
+    "PEOPLE"
+   ],
+   "type": "object"
+  },
+  "morph": {
+   "additionalProperties": true,
+   "properties": {
+    "county_cells_shared_vertices": {
+     "type": "boolean"
+    },
+    "note": {
+     "type": "string"
+    },
+    "state_outlines_shared_vertices": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "state_outlines_shared_vertices",
+    "county_cells_shared_vertices",
+    "note"
+   ],
+   "type": "object"
+  },
+  "order": {
+   "type": "string"
+  },
+  "outline": {
+   "additionalProperties": true,
+   "properties": {
+    "note": {
+     "type": "string"
+    },
+    "people": {
+     "additionalProperties": true,
+     "properties": {
+      "outline_area_ratio": {
+       "type": "number"
+      },
+      "rim_radius_max": {
+       "type": "number"
+      },
+      "rim_radius_min": {
+       "type": "number"
+      },
+      "rim_vertices": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "rim_vertices",
+      "rim_radius_min",
+      "rim_radius_max",
+      "outline_area_ratio"
+     ],
+     "type": "object"
+    },
+    "places": {
+     "additionalProperties": true,
+     "properties": {
+      "outline_area_ratio": {
+       "type": "number"
+      },
+      "rim_radius_max": {
+       "type": "number"
+      },
+      "rim_radius_min": {
+       "type": "number"
+      },
+      "rim_vertices": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "rim_vertices",
+      "rim_radius_min",
+      "rim_radius_max",
+      "outline_area_ratio"
+     ],
+     "type": "object"
+    },
+    "polygon_sides": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "places",
+    "people",
+    "polygon_sides",
+    "note"
+   ],
+   "type": "object"
+  },
+  "people_build": {
+   "additionalProperties": true,
+   "properties": {
+    "fragmented_cells": {
+     "type": "integer"
+    },
+    "state_outline_max_rel_err": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "state_outline_max_rel_err",
+    "fragmented_cells"
+   ],
+   "type": "object"
+  },
+  "quantisation_repaired_cells": {
+   "additionalProperties": true,
+   "properties": {
+    "people": {
+     "items": {
+      "type": "integer"
+     },
+     "type": "array"
+    },
+    "places": {
+     "items": {
+      "type": "integer"
+     },
+     "type": "array"
+    }
+   },
+   "required": [
+    "places",
+    "people"
+   ],
+   "type": "object"
+  },
+  "regions": {
+   "additionalProperties": true,
+   "properties": {
+    "1": {
+     "type": "string"
+    },
+    "2": {
+     "type": "string"
+    },
+    "3": {
+     "type": "string"
+    },
+    "4": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "type": "object"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "seam_classes": {
+   "additionalProperties": true,
+   "properties": {
+    "0": {
+     "type": "string"
+    },
+    "1": {
+     "type": "string"
+    },
+    "2": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "0",
+    "1",
+    "2"
+   ],
+   "type": "object"
+  },
+  "sections": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "count": {
+      "type": "integer"
+     },
+     "dtype": {
+      "enum": [
+       "int16",
+       "uint16",
+       "uint8"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "offset": {
+      "type": "integer"
+     }
+    },
+    "required": [
+     "name",
+     "dtype",
+     "offset",
+     "count",
+     "note"
+    ],
+    "type": "object"
+   },
+   "minItems": 20,
+   "type": "array"
+  },
+  "shape": {
+   "additionalProperties": true,
+   "properties": {
+    "bubble_guard": {
+     "additionalProperties": true,
+     "properties": {
+      "definition": {
+       "type": "string"
+      },
+      "people_cells_above_0.93": {
+       "type": "integer"
+      },
+      "places_cells_above_0.93": {
+       "type": "integer"
+      }
+     },
+     "required": [
+      "definition",
+      "places_cells_above_0.93",
+      "people_cells_above_0.93"
+     ],
+     "type": "object"
+    },
+    "people": {
+     "additionalProperties": true,
+     "properties": {
+      "aspect_max": {
+       "type": "number"
+      },
+      "aspect_p99": {
+       "type": "number"
+      },
+      "cells_aspect_over_10": {
+       "type": "integer"
+      },
+      "iq_max": {
+       "type": "number"
+      },
+      "iq_median": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "iq_max",
+      "iq_median",
+      "aspect_max",
+      "aspect_p99",
+      "cells_aspect_over_10"
+     ],
+     "type": "object"
+    },
+    "places": {
+     "additionalProperties": true,
+     "properties": {
+      "aspect_max": {
+       "type": "number"
+      },
+      "aspect_p99": {
+       "type": "number"
+      },
+      "iq_max": {
+       "type": "number"
+      },
+      "iq_median": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "iq_max",
+      "iq_median",
+      "aspect_max",
+      "aspect_p99"
+     ],
+     "type": "object"
+    }
+   },
+   "required": [
+    "places",
+    "people",
+    "bubble_guard"
+   ],
+   "type": "object"
+  },
+  "state_outline_vertices": {
+   "type": "integer"
+  },
+  "states": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "abbr": {
+      "pattern": "^[A-Z]{2}$",
+      "type": "string"
+     },
+     "area_share_people": {
+      "type": "number"
+     },
+     "area_share_places": {
+      "type": "number"
+     },
+     "cells": {
+      "type": "integer"
+     },
+     "components_people": {
+      "type": "integer"
+     },
+     "components_places": {
+      "type": "integer"
+     },
+     "fips": {
+      "type": "string"
+     },
+     "inscribed_radius_people": {
+      "type": "number"
+     },
+     "inscribed_radius_places": {
+      "type": "number"
+     },
+     "label_people": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "label_places": {
+      "items": {
+       "type": "number"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+     },
+     "region": {
+      "enum": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    },
+    "required": [
+     "abbr",
+     "fips",
+     "region",
+     "cells",
+     "label_places",
+     "label_people",
+     "inscribed_radius_places",
+     "inscribed_radius_people",
+     "area_share_places",
+     "area_share_people",
+     "components_places",
+     "components_people"
+    ],
+    "type": "object"
+   },
+   "maxItems": 51,
+   "minItems": 51,
+   "type": "array"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "unit": {
+   "type": "string"
+  },
+  "weights": {
+   "additionalProperties": true,
+   "properties": {
+    "PEOPLE": {
+     "type": "string"
+    },
+    "PLACES": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "PLACES",
+    "PEOPLE"
+   ],
+   "type": "object"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "binary",
+  "endianness",
+  "coordinate_scale",
+  "unit",
+  "cells",
+  "order",
+  "layouts",
+  "state_outline_vertices",
+  "sections",
+  "seam_classes",
+  "method",
+  "weights",
+  "metrics",
+  "shape",
+  "outline",
+  "morph",
+  "connectivity",
+  "quantisation_repaired_cells",
+  "people_build",
+  "states",
+  "regions"
+ ],
+ "title": "disc_layout",
+ "type": "object"
+}

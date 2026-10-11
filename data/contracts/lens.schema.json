@@ -1,0 +1,183 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "age_adjusted": {
+   "additionalProperties": true,
+   "properties": {
+    "deciles": {
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 9,
+     "minItems": 9,
+     "type": "array"
+    },
+    "eb_delta": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    },
+    "eb_shrinkage": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    },
+    "max": {
+     "type": "number"
+    },
+    "min": {
+     "type": "number"
+    },
+    "value": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    },
+    "wide_ci": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "value",
+    "wide_ci",
+    "eb_delta",
+    "eb_shrinkage",
+    "deciles",
+    "min",
+    "max"
+   ],
+   "type": "object"
+  },
+  "crude": {
+   "additionalProperties": true,
+   "properties": {
+    "deciles": {
+     "items": {
+      "type": "number"
+     },
+     "maxItems": 9,
+     "minItems": 9,
+     "type": "array"
+    },
+    "eb_delta": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    },
+    "eb_shrinkage": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    },
+    "max": {
+     "type": "number"
+    },
+    "min": {
+     "type": "number"
+    },
+    "value": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    },
+    "wide_ci": {
+     "pattern": "^[A-Za-z0-9+/]*={0,2}$",
+     "type": "string"
+    }
+   },
+   "required": [
+    "value",
+    "wide_ci",
+    "eb_delta",
+    "eb_shrinkage",
+    "deciles",
+    "min",
+    "max"
+   ],
+   "type": "object"
+  },
+  "encoding": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 6,
+   "type": "array"
+  },
+  "measure_id": {
+   "enum": [
+    "ACCESS2",
+    "ARTHRITIS",
+    "BINGE",
+    "BPHIGH",
+    "BPMED",
+    "CANCER",
+    "CASTHMA",
+    "CHD",
+    "CHECKUP",
+    "CHOLSCREEN",
+    "COGNITION",
+    "COLON_SCREEN",
+    "COPD",
+    "CSMOKING",
+    "DENTAL",
+    "DEPRESSION",
+    "DIABETES",
+    "DISABILITY",
+    "EMOTIONSPT",
+    "FOODINSECU",
+    "FOODSTAMP",
+    "GHLTH",
+    "HEARING",
+    "HIGHCHOL",
+    "HOUSINSECU",
+    "INDEPLIVE",
+    "LACKTRPT",
+    "LONELINESS",
+    "LPA",
+    "MAMMOUSE",
+    "MHLTH",
+    "MOBILITY",
+    "OBESITY",
+    "PHLTH",
+    "SELFCARE",
+    "SHUTUTILITY",
+    "SLEEP",
+    "STROKE",
+    "TEETHLOST",
+    "VISION"
+   ]
+  },
+  "n": {
+   "const": 3144
+  },
+  "order": {
+   "type": "string"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "year": {
+   "enum": [
+    2022,
+    2023
+   ]
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "measure_id",
+  "year",
+  "n",
+  "order",
+  "encoding",
+  "crude",
+  "age_adjusted"
+ ],
+ "title": "lens",
+ "type": "object"
+}

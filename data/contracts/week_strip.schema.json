@@ -1,0 +1,122 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "additionalProperties": true,
+ "properties": {
+  "abbr": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 52,
+   "type": "array"
+  },
+  "beds": {
+   "items": {
+    "items": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "maxItems": 104,
+    "minItems": 104,
+    "type": "array"
+   },
+   "minItems": 52,
+   "type": "array"
+  },
+  "breaks": {
+   "items": {
+    "additionalProperties": true,
+    "properties": {
+     "date": {
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string"
+     },
+     "in_window": {
+      "type": "boolean"
+     },
+     "label": {
+      "type": "string"
+     },
+     "week_index": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "date",
+     "label",
+     "week_index",
+     "in_window"
+    ],
+    "type": "object"
+   },
+   "type": "array"
+  },
+  "default_state": {
+   "pattern": "^[A-Z]{2}$",
+   "type": "string"
+  },
+  "default_state_basis": {
+   "type": "string"
+  },
+  "note": {
+   "type": "string"
+  },
+  "pct_occupied_tenths": {
+   "items": {
+    "items": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "maxItems": 104,
+    "minItems": 104,
+    "type": "array"
+   },
+   "minItems": 52,
+   "type": "array"
+  },
+  "schema_version": {
+   "const": "v1"
+  },
+  "source": {
+   "type": "string"
+  },
+  "tags": {
+   "additionalProperties": {
+    "pattern": "^(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC)(/(OBSERVED|DERIVED|PREDICTED|SIMULATED|SYNTHETIC))*$",
+    "type": "string"
+   },
+   "minProperties": 1,
+   "type": "object"
+  },
+  "weeks": {
+   "items": {
+    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+    "type": "string"
+   },
+   "maxItems": 104,
+   "minItems": 104,
+   "type": "array"
+  }
+ },
+ "required": [
+  "schema_version",
+  "tags",
+  "source",
+  "weeks",
+  "abbr",
+  "pct_occupied_tenths",
+  "beds",
+  "breaks",
+  "default_state",
+  "default_state_basis",
+  "note"
+ ],
+ "title": "week_strip",
+ "type": "object"
+}

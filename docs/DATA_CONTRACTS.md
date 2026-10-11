@@ -24,6 +24,9 @@ Every artifact is a JSON file under `site/public/data/`, validated against `data
 | `capacity_model.json` | capacity_model | Erlang-C scenario definition, defaults, hospital-size quantiles, presets, precomputed curves | SIMULATED (curves), OBSERVED (quantiles) |
 | `capacity_test_vectors.json` | capacity_test_vectors | at least 25 parity vectors for the TypeScript port (closed form, reference, unstable, large c, Little's law) | SIMULATED |
 | `boundaries.json` | boundaries | simplified county polygons (lon/lat), one feature per county, same order as `counties.json` | OBSERVED |
+| `disc_layout.json` + `disc_layout.bin` | disc_layout | two exact tessellations of the unit disc (PLACES, PEOPLE): int16 vertices, cells, triangles, neighbours, seam classes, state outlines, label points, area-error metrics | DERIVED |
+| `lens/<MEASURE_ID>.json` (40 files) | lens | compact per-measure arrays for the disc: value, wide_ci, EB delta and shrinkage as base64 typed arrays, at most 25 KB gzipped each | OBSERVED/DERIVED |
+| `week_strip.json` | week_strip | last 104 NHSN weeks of occupancy per state with the two series breaks | OBSERVED |
 | `facts.json` | facts | every number the site copy may quote, each `{value, unit, tag, note}` | mixed |
 | `validation.json` | validation | executable checks recorded with their results | DERIVED |
 
@@ -36,3 +39,26 @@ Every artifact is a JSON file under `site/public/data/`, validated against `data
 
 ## Versioning
 Breaking changes bump `schema_version` and the file names are unchanged. The pipeline version and the SHA-256 of the raw manifest are in `meta.json`, so a given artifact set can be traced to exact inputs.
+
+
+## Data requests from the Tissue design (P08-DATA-002)
+
+| DR | Status | Where | Notes |
+|---|---|---|---|
+| DR-1 disc layouts | **SUPPORTED, with one stated deviation** | `disc_layout.json`, `disc_layout.bin` | Two exact tessellations. PLACES: 3,144 convex equal-area cells with shared vertices; max area error 0.13 percent after int16 quantisation, total misallocation 0.015 percent (the sketch had 13.6 percent). PEOPLE: organic state territories (state outline errors under 0.04 percent) cut into counties by exact-area bisection; counties holding at least 1e-5 of the adults are within 0.64 percent of their adult share (median 0.05 percent), total misallocation against the pure adult share 0.09 percent (the sketch had 22 percent). 216 counties with fewer adults than 1e-5 of the total are drawn at 1e-5 of the disc (at most 87 times their adult share; counted, one-sided, published as `floor_cells_max_area_ratio_vs_pure_share`). Both layouts: every state one connected territory, outline a circle to within the int16 grid, 183.8 KB gzipped binary plus 5.5 KB JSON. **Deviation: county cells do not share vertices between PLACES and PEOPLE** (state outlines do, vertex for vertex). See below. |
+| DR-2 | folded into DR-1 | | |
+| DR-3 lens files | **SUPPORTED, `decile_pos` and `rank_pct` not shipped** | `lens/<ID>.json` | 23.2 KB gzipped at most. `decile_pos` is exact from `value` and the `deciles` in the file (formula in `encoding`); shipping it cost 6 KB per measure and broke the 25 KB budget. `rank_pct` stays in `estimates/<ID>.json`; the GHLTH rank movers are in `facts.records`. |
+| DR-4 chip strings | SUPPORTED | `meta.tag_chips` | e.g. `OBSERVED · MODEL-BASED ESTIMATE`. |
+| DR-5 wide-CI counts | SUPPORTED | `measures[].wide_ci`, `measures[].ci_width_median` | per type; counts equal the sum of `wide_ci` in the estimate files. |
+| DR-6 facts additions | SUPPORTED | `facts.facts`, `facts.records` | adults total 262,083,034; KY+PA adults 13,841,937; social-needs not published 76,483,777; featured measures; hero county (Madison, ID: crude 15.5, age-adjusted 20.4 for GHLTH); 146 counties hold half the adults; GHLTH rank movers (303 counties) with a computed pattern line; zero-bed counties; beds-per-1,000 deciles; default state (TX, most hospitals reporting). Layout metrics are facts too. |
+| DR-7 queue ranges | SUPPORTED | `capacity_model.controls`, `selfcheck_vector_ids` | c 10 to 1,000, occupancy 0.30 to 0.99, surge 0.5 to 1.5, length of stay 1 to 14 days; five vector ids for the scene-entry self-check. |
+| DR-8 S05 pairs | SUPPORTED | `correlations.s05_pairs`, `s05_floor_n` | per type: strong positive, strong negative, near zero (across categories, n at least 2,900), each with the two-level concordance counts; the client recomputes them exactly from the lens files (rule in `concordance_rule`). |
+| DR-9 roll-up note | SUPPORTED | `states.rollup_note_required_with` | the site must show `rollup_note` wherever `age_adjusted_wmean` appears. |
+| DR-10 week strip | SUPPORTED | `week_strip.json` | 104 weeks, occupancy in tenths of a percent, null for unreported weeks, both series breaks (the 2024-05-01 break precedes the window: `in_window` false). |
+| DR-11 reason for KY and PA | **UNSUPPORTED (not retrievable)** | `meta.absence_reason` | `status` UNVERIFIED, `reason` null. The dataset description and metadata give no reason; cdc.gov pages return HTTP 403 to curl and a page fetch of the PLACES methodology page found no sentence about Kentucky or Pennsylvania. The site keeps "not in this release". The one CDC sentence that is retrievable (35 measures use 2023 BRFSS, 5 use 2022) is in `absence_reason.dataset_sentence`. |
+
+### Why county cells do not share vertices between the two layouts
+
+The brief asked for the SAME vertices warped from PLACES to PEOPLE. This was attempted seriously and does not work at this area range: the PEOPLE areas span about 3,000 to 1 (Los Angeles County 3 percent of the disc, 216 counties at 1e-5). Fixed adjacency with straight edges cannot realise that range without folding, even with edges subdivided into up to eight segments. What was measured: a Gastner-Newman diffusion flow tangled 10 to 14 cells; a Moser flow on a grid (smooth, exact for the blurred density) stayed valid to about half the log range and then tangled thin cells squeezed between expanding neighbours, at 256, 512 and 1,024 pixel grids; staged continuation with a simple-polygon least-squares polish converged exactly for the first quarter of the range and then every candidate step folded a cell; a mesh-native finite-element potential flow stalled on thin fan triangles; unconstrained least squares reached the exact areas only through self-intersecting cells. A power diagram built directly for the adult areas is exact but scatters states (40 or more states disconnected), so geography is lost.
+
+What ships instead keeps both promises that matter to a reader: states are organic, contiguous territories whose area is exactly their adults (and whose outlines correspond vertex for vertex across the layouts), and inside each territory every county has exactly its adult share. A state-level morph is therefore exact; a county-level transition has to use the centroids and a cross-fade (`morph.note`).

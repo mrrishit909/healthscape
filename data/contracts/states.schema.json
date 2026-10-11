@@ -2713,6 +2713,13 @@
   "rollup_note": {
    "type": "string"
   },
+  "rollup_note_required_with": {
+   "items": {
+    "type": "string"
+   },
+   "minItems": 1,
+   "type": "array"
+  },
   "rollup_weight": {
    "type": "string"
   },
@@ -2753,7 +2760,8 @@
   "rollup_measure_ids",
   "rollup",
   "rollup_weight",
-  "rollup_note"
+  "rollup_note",
+  "rollup_note_required_with"
  ],
  "title": "states",
  "type": "object"

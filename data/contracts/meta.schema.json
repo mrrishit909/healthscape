@@ -2,6 +2,56 @@
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "additionalProperties": true,
  "properties": {
+  "absence_reason": {
+   "additionalProperties": true,
+   "properties": {
+    "checked": {
+     "items": {
+      "additionalProperties": true,
+      "properties": {
+       "result": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "url",
+       "result"
+      ],
+      "type": "object"
+     },
+     "type": "array"
+    },
+    "dataset_sentence": {
+     "type": "string"
+    },
+    "reason": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "site_text": {
+     "type": "string"
+    },
+    "status": {
+     "enum": [
+      "UNVERIFIED",
+      "VERIFIED"
+     ]
+    }
+   },
+   "required": [
+    "status",
+    "reason",
+    "site_text",
+    "dataset_sentence",
+    "checked"
+   ],
+   "type": "object"
+  },
   "artifacts": {
    "items": {
     "type": "string"
@@ -189,6 +239,58 @@
    ],
    "type": "object"
   },
+  "tag_chips": {
+   "additionalProperties": true,
+   "properties": {
+    "beds": {
+     "type": "string"
+    },
+    "correlation": {
+     "type": "string"
+    },
+    "eb_smoothed": {
+     "type": "string"
+    },
+    "geometry": {
+     "type": "string"
+    },
+    "layout": {
+     "type": "string"
+    },
+    "nhsn": {
+     "type": "string"
+    },
+    "places_estimate": {
+     "type": "string"
+    },
+    "places_estimate_age_adjusted": {
+     "type": "string"
+    },
+    "population": {
+     "type": "string"
+    },
+    "queue": {
+     "type": "string"
+    },
+    "rollup": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "places_estimate",
+    "places_estimate_age_adjusted",
+    "eb_smoothed",
+    "population",
+    "beds",
+    "nhsn",
+    "rollup",
+    "correlation",
+    "queue",
+    "layout",
+    "geometry"
+   ],
+   "type": "object"
+  },
   "tag_legend": {
    "additionalProperties": true,
    "properties": {
@@ -269,7 +371,9 @@
   "thresholds",
   "counts",
   "series_breaks",
-  "artifacts"
+  "artifacts",
+  "tag_chips",
+  "absence_reason"
  ],
  "title": "meta",
  "type": "object"

@@ -12,6 +12,22 @@
      "category_id": {
       "type": "string"
      },
+     "ci_width_median": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "type": "number"
+       },
+       "crude": {
+        "type": "number"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
      "distribution": {
       "additionalProperties": true,
       "properties": {
@@ -245,6 +261,22 @@
      "unit": {
       "const": "%"
      },
+     "wide_ci": {
+      "additionalProperties": true,
+      "properties": {
+       "age_adjusted": {
+        "type": "integer"
+       },
+       "crude": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "crude",
+       "age_adjusted"
+      ],
+      "type": "object"
+     },
      "year": {
       "enum": [
        2022,
@@ -266,7 +298,9 @@
      "n_not_published",
      "distribution",
      "eb",
-     "states_not_published"
+     "states_not_published",
+     "wide_ci",
+     "ci_width_median"
     ],
     "type": "object"
    },
