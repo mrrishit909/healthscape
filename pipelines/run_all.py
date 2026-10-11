@@ -2,7 +2,7 @@
 import sys
 import time
 
-from pipelines import contracts, publish, validate_artifacts, validation
+from pipelines import contracts, extras, layout_stage, publish, validate_artifacts, validation
 from pipelines.cleaning import clean
 from pipelines.common import PUBLIC, write_json
 from pipelines.ingestion import fetch
@@ -13,6 +13,8 @@ if __name__ == "__main__":
     fetch.run()
     clean.clean()
     out = publish.build()
+    extras.apply(out)
+    layout_stage.run(out, verbose=True)
     out["validation"] = validation.run(out)
     sizes = publish.write(out)
     errs = validate_artifacts.run()

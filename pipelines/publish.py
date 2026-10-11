@@ -459,4 +459,7 @@ def write(out: dict) -> dict[str, int]:
         p = PUBLIC / f"{k}.json"
         write_json(p, v)
         sizes[k] = len(gzip.compress(p.read_bytes()))
+    if "_disc_layout_bin" in out:
+        (PUBLIC / "disc_layout.bin").write_bytes(out["_disc_layout_bin"])
+        sizes["disc_layout.bin"] = len(gzip.compress(out["_disc_layout_bin"]))
     return sizes

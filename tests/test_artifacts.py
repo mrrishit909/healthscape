@@ -132,7 +132,8 @@ def test_nhsn_series_breaks(art):
 
 
 def test_deterministic_rebuild():
-    from pipelines import publish
+    from pipelines import extras, publish
     out = publish.build()
+    extras.apply(out)
     for k in ("counties", "states", "reconciliation", "capacity_test_vectors"):
         assert json.dumps(out[k], sort_keys=True) == json.dumps(json.loads((PUBLIC / f"{k}.json").read_text()), sort_keys=True)

@@ -12,3 +12,10 @@
 - **Correlations** are ecological, not causal, and inflated by shared model inputs.
 - **Not covered:** County Health Rankings (excluded, all rights reserved), ACS (needs a key), Puerto Rico and territories, mortality, quality, cost.
 - **Licences:** Census PEP and boundary licence statements were not retrieved; POS licence comes from the CMS catalog entry.
+
+- **The PEOPLE layout is not a warp of the PLACES layout at county level.** The two tessellations are each exact, state outlines correspond, county cells do not (DATA_CONTRACTS.md, DR-1). Neighbourhood inside a state is coarse: counties are ordered along bisection cuts by their carried positions, so two real neighbours can end up apart.
+- **Floor.** 216 counties with fewer adults than 1e-5 of the total are drawn at 1e-5 of the disc: their cell over-states their adults by up to 87 times (counted in `disc_layout.metrics`). All other counties are within 0.64 percent.
+- **PEOPLE cells stretch.** Median aspect ratio 1.35, 99th percentile 4.6, maximum 18.8 (two cells above 10); PEOPLE cells are not as regular as PLACES cells (aspect at most 1.5).
+- **Quantisation.** The int16 grid (3e-5 of the radius) limits area accuracy for small cells and leaves overlap plus gap under 2e-4 of the disc along state seams in PEOPLE (under 0.02 px at R = 640).
+- **Hawaii and Alaska** are placed beside one another as insets; their contiguity is an artefact of equal-area cells.
+- **Why Kentucky and Pennsylvania are absent from the 2023 measures is not stated** in any retrievable CDC source (`meta.absence_reason`).

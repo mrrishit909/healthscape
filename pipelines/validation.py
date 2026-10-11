@@ -43,6 +43,65 @@ def simulate_pwait(c, a, n=150_000, seed=5):
     return waited / n
 
 
+def layout_checks(out: dict) -> list:
+    import base64
+    import shapely
+    from shapely.geometry import Polygon
+    from analytics import tessellate as T
+    from pipelines import extras, layout_artifact as LA
+    ch = []
+    art, blob = out["disc_layout"], out["_disc_layout_bin"]
+    d = LA.decode(art, blob)
+    adults = np.array(out["counties"]["pop18_places"], float)
+    pure = adults / adults.sum()
+    share = np.maximum(pure, 1e-5); share = share / share.sum()
+    polys = {nm: [Polygon(d[nm]["V"][c]) for c in d[nm]["cells"]] for nm in ("places", "people")}
+    ap, ae = (np.array([p.area for p in polys[nm]]) for nm in ("places", "people"))
+    ch.append(check("layout_places_equal_area", "decoded PLACES layout: every cell within 0.5 percent of the same area", np.abs(ap / ap.mean() - 1).max() < 0.005, f"max {np.abs(ap / ap.mean() - 1).max():.4%}"))
+    key = pure >= 1e-5
+    rel = np.abs(ae / (share * ae.sum()) - 1)[key]
+    ch.append(check("layout_people_adult_area", "decoded PEOPLE layout: cells holding at least 1e-5 of the adults are within the published tolerance of their adult share", rel.max() < art["metrics"]["PEOPLE"]["tolerance_key_cells"], f"max {rel.max():.4%} over {int(key.sum())} cells"))
+    ch.append(check("layout_tilings", "both layouts tile the inscribed 720-gon (overlap plus gap under 2e-4, the int16 rounding along state seams)", all(abs(shapely.union_all(polys[nm]).area / sum(p.area for p in polys[nm]) - 1) < 2e-4 and abs(sum(p.area for p in polys[nm]) / np.pi - 1) < 5e-5 for nm in polys), "overlap plus gap below 2e-4 of the disc: independent int16 rounding of cells that meet along a state seam"))
+    ch.append(check("layout_cells_simple", "every cell is a simple polygon in both layouts", all(p.is_valid for nm in polys for p in polys[nm]), ""))
+    tri_ok = True
+    for nm in ("places", "people"):
+        V, tri = d[nm]["V"], d[nm]["tri"]
+        a = 0.5 * ((V[tri[:, 1], 0] - V[tri[:, 0], 0]) * (V[tri[:, 2], 1] - V[tri[:, 0], 1]) - (V[tri[:, 2], 0] - V[tri[:, 0], 0]) * (V[tri[:, 1], 1] - V[tri[:, 0], 1]))
+        tri_ok &= bool((a > 0).all()) and abs(a.sum() / sum(p.area for p in polys[nm]) - 1) < 1e-6
+    ch.append(check("layout_triangles", "triangles are positive and fill the cells exactly", tri_ok, ""))
+    conn = []
+    for nm in ("places", "people"):
+        for si in range(51):
+            cells = np.where(d["cell_state"] == si)[0].tolist()
+            if len(LA._components(cells, d[nm]["nbr"])) != 1:
+                conn.append((nm, si))
+    ch.append(check("layout_states_connected", "each state is one connected territory in both layouts", conn == [] and art["connectivity"]["states_disconnected_places"] == [] and art["connectivity"]["states_disconnected_people"] == [], str(conn[:3])))
+    sym = all(i in d[nm]["nbr"][j] for nm in ("places", "people") for i in range(0, 3144, 50) for j in d[nm]["nbr"][i])
+    ch.append(check("layout_neighbours_symmetric", "neighbour lists are symmetric", sym, ""))
+    rim_ok = True
+    for nm in ("places", "people"):
+        r = np.hypot(d[nm]["V"][d[nm]["seam"] == 2, 0], d[nm]["V"][d[nm]["seam"] == 2, 1])
+        rim_ok &= bool(r.min() > 1 - 3e-5 and r.max() < 1 + 3e-5)
+    ch.append(check("layout_outline_circle", "rim vertices lie on the unit circle in both layouts (within 3e-5, the int16 grid)", rim_ok, ""))
+    so = d["state_places"], d["state_people"]
+    ok_ring = True
+    for ring in d["state_rings"]:
+        for V in so:
+            P = V[ring]
+            ok_ring &= T.poly_area(P) > 0
+    ch.append(check("layout_state_outlines", "state outlines have the same vertex order in both layouts and positive area", ok_ring and len(so[0]) == len(so[1]), f"{len(so[0])} vertices"))
+    ids_ok = True
+    for mid in ("GHLTH", "LONELINESS", "DIABETES"):
+        L, E = out[f"lens/{mid}"], out["_est"][mid]
+        for t in TYPES:
+            v = extras.unplanes(base64.b64decode(L[t]["value"]))
+            pub = np.array([np.nan if x is None else x for x in E[t]["value"]])
+            st = np.array(E[t]["status"])
+            ids_ok &= bool(np.all(v[st == 0] / 10 == pub[st == 0]) and np.all(v[st == 1] == extras.U16_SUPP) and np.all(v[st == 2] == extras.U16_NULL))
+    ch.append(check("lens_roundtrip", "lens files decode to the estimate files (values exact, statuses by sentinel)", ids_ok, "GHLTH, LONELINESS, DIABETES"))
+    return ch
+
+
 def run(out: dict) -> dict:
     ch = []
     t, est = planted_tau()
@@ -90,6 +149,7 @@ def run(out: dict) -> dict:
     ch.append(check("no_banned_dashes", "no U+2014 or U+2015 in any artifact", not any(b in txt for b in BANNED), ""))
     nh = out["states"]["nhsn"]
     ch.append(check("nhsn_latest_week", "latest NHSN week equals the pinned cutoff for every state", all(b is not None for b in nh["beds"]), nh["week"]))
+    ch += layout_checks(out)
     lim = ["PLACES values are model-based estimates; the model cannot detect local interventions and the data must not be used for program or policy evaluation.",
            "EB smoothing is a second smoothing of already-modelled values and uses a normal approximation to the published 95% limits.",
            "County beds are certification totals by hospital location; Connecticut county beds are not assignable; distinct-part units may cause a small overcount.",

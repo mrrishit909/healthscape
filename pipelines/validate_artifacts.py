@@ -14,7 +14,7 @@ def run() -> list[str]:
     for sc in sorted(CONTRACTS.glob("*.schema.json")):
         name = sc.name.removesuffix(".schema.json")
         v = Draft202012Validator(json.loads(sc.read_text()))
-        files = [PUBLIC / "estimates" / f"{m}.json" for m in MEASURE_IDS] if name == "estimate" else [PUBLIC / f"{name}.json"]
+        files = [PUBLIC / "estimates" / f"{m}.json" for m in MEASURE_IDS] if name == "estimate" else [PUBLIC / "lens" / f"{m}.json" for m in MEASURE_IDS] if name == "lens" else [PUBLIC / f"{name}.json"]
         for f in files:
             if not f.exists():
                 errs.append(f"{name}: {f.name} missing")
