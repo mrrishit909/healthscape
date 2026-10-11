@@ -84,8 +84,8 @@ def s00_m(png):
     return svg(390, 844, b)
 
 
-def s03_d(png):
-    b = disc(png, 1010, 470, 400)
+def s03_d(png, cx=1010, cy=470, r=400):
+    b = disc(png, cx, cy, r)
     b += '<text class="m" x="32" y="40" font-size="13">HEALTHSCAPE</text>'
     b += '<text class="s" x="96" y="200" font-size="64">Every county</text><text class="s" x="96" y="268" font-size="64">counts once.</text>'
     b += '<text class="m h" x="96" y="320" font-size="13">WEIGHT</text>'
@@ -107,6 +107,7 @@ frames = {
     "tissue-s00-d.svg": s00_d("tissue-people-r640.png"),
     "tissue-s00-m.svg": s00_m("tissue-people-r520.png"),
     "tissue-s03b-d.svg": s03_d("tissue-places-r400.png"),
+    "tissue-s03b-g2-d.svg": s03_d("tissue-places-r640.png", 1060, 500, 460),  # the binding G2 crop
     "tissue-s04-smoothed-d.svg": s00_d("tissue-people-smoothed-r640.png", ("Small places,", "pulled in."), "DERIVED · EMPIRICAL-BAYES SMOOTHED · SHOWN BESIDE THE RAW VALUE, NEVER INSTEAD"),
     "thread-s00-d.svg": s00_d("thread-people.png"),
     "rings-s00-d.svg": s00_d("rings-plan.png"),

@@ -61,7 +61,8 @@ These are inputs to the design. The design does not choose them.
   7. **Attribution on screen.** `meta.sources[].attribution` for PLACES, Census PEP, CMS POS and NHSN in the footer of every scene from S01 on (short form) and in full in S02 card 4, S07 and S08.
 - **Sketches** (original, rendered from the real PLACES rows; scripts in `design/sketches/`):
   - `tissue-s00-d.png`, `tissue-s00-m.png`: the S00 end state (PEOPLE weighting, GHLTH crude), D and M
-  - `tissue-s03b-d.png`: PLACES weighting, GHLTH age-adjusted (S03b)
+  - `tissue-s03b-d.png`: PLACES weighting, GHLTH age-adjusted (S03b) uncropped; `tissue-s03b-g2-d.png`: the same at the binding G2 crop
+  - `p03-p08-pair.png`: the P03 watch-item check, colour and greyscale
   - `tissue-s04-smoothed-d.png`: the Aqua DERIVED colourway (S04)
   - `thread-s00-d.png`: discarded concept B; `rings-s00-d.png`: discarded concept C (the plan's rings)
   - `distinctness-sheet.png`: the contact-scale comparison, colour and greyscale (section 2)
@@ -101,7 +102,7 @@ The giant circular element is **the Tissue**: the United States as one living di
 | Not in release | white 45 deg hatch at 22% on black | n/a | `status 2` |
 | Suppressed | white cross-hatch at 45% on black | n/a | `status 1` |
 | Wide interval | -45 deg black hatch at 65% over the fill | n/a | `wide_ci` |
-| SIMULATED (capacity queue) | lit bed cells in violet ramp stop 6 `#E5DFFD`; the scenario's added load as stop 6 with a 45 deg violet hatch; waiting as hollow cells with a dashed white edge | 16.31 | Chip text uses `--tag-simulated` from the tokens. No orange data marks on P08 |
+| SIMULATED (capacity queue) | lit bed cells in violet ramp stop 6 `#E5DFFD`; the scenario's added load as stop 6 with a 45 deg violet hatch; waiting as hollow squares with a dashed white edge, in a straight row beside the Ward | 16.31 | Chip text uses `--tag-simulated` from the tokens. No orange data marks on P08 |
 | Status | `--state-warning` `#FFB547` for `UNSTABLE QUEUE (ρ ≥ 1)`; `--state-error` for load errors | ≥ 7 | Words only |
 | Text | `#fff`; `rgba(255,255,255,.5)` at 13px and up | 21 / 10.4 | Ramp colours are never body text except as stated |
 
@@ -262,12 +263,18 @@ What is left: a circular boundary filled with **irregular, non-radial, non-recti
 7. **Not P07.** No bars, no horizontal cut; P07 is orange vertical stripes.
 8. **Composition.** P04, P05 and P07 put a two-line headline lower-left over a frame-filling disc. A's headline is top-left above the arc, with a mono ledger lower-left.
 
-**The watch item: S03b (PLACES) against P03, closed by geometry.** In greyscale, the equal-area PLACES disc shown *whole and centred* (the sketch `tissue-s03b-d.png`, row 3, last tile) is the closest P08 frame to P03's globe: both are round, mottled and fully in frame. Mitigations, binding:
+**The watch item: S03b (PLACES) against P03: mitigated, QA to confirm.** In greyscale, the equal-area PLACES disc shown *whole and centred* (the sketch `tissue-s03b-d.png`, row 3, last tile) is the closest P08 frame to P03's globe: both are round, mottled and fully in frame. Mitigations, binding:
 - the disc is **never fully inside the frame on D** (G2 is cropped at the right and bottom, section 3.3);
 - there is **no limb darkening**: the lamp gradient is off-centre (up-left), so the rim is not uniformly dark;
 - the state veins (absences) are always present, and P03 has none.
 
-The QA open/close sheet repeats this pair with real build frames (MOTION_SYSTEM test 15).
+Rendered check: `design/sketches/p03-p08-pair.png` (`compose_p03_pair.py`) places the real P03 S00 end frame beside P08 S03b at the binding G2 crop and uncropped, in colour and greyscale. Read at 240px:
+- Without hue, P03 is a regular two-direction grid of square cells wrapped by a limb, with text centred over it. P08 is irregular organic cells with dark state veins, a solid black hatched void, and text in its own column. They separate on structure.
+- The overall gestalt, a round mottled disc, still overlaps somewhat, and the G2 crop only partly breaks it. So this is **mitigated, not closed**.
+
+The QA open/close sheet repeats the pair with real build frames (MOTION_SYSTEM test 15), and the independent QA reviewer rules on it.
+
+![P03 vs P08 S03b, colour and greyscale](../design/sketches/p03-p08-pair.png)
 
 **Why A gets 4, not 5, for "never a choropleth or chart".** Any area shaded by value is, technically, a choropleth. The fences are in section 7 (criteria 1, 2, 21):
 - no US silhouette;
@@ -373,7 +380,7 @@ There are no spinners and no artificial delays.
   5. Headline sharpens, chip and nav enter.
 - **Data:** `counties.json`, DR-1 layout (PEOPLE), DR-3 lens file for GHLTH, `meta`, `facts`.
 - **Per viewport.**
-  - **D:** headline 96px, 2 lines, at x 96, y 96-280 (top-left, above and left of the arc) over the top-left scrim. Disc G0. Ledger of absence at x 96, y 620-720 (13px mono on a 72% black panel). Chip at y 790.
+  - **D:** headline 96px, 2 lines, at x 96, y 96-280 (top-left; its right end overlaps the disc's left arc by about 100-150px, on the top-left scrim, so the arc stays visible below and right of it). Disc G0. Ledger of absence at x 96, y 620-720 (13px mono on a 72% black panel). Chip at y 790.
   - **T:** headline 64px, 2 lines at x 48, y 72-200; disc G0-T; ledger at y 820-900 over a scrim band.
   - **M:** headline 44px, 2 lines at x 16, y 56-140; chip at y 172; disc G0-M with its top arc at y 180; ledger collapsed to one line above the MENU pill: `KY, PA NOT IN THIS RELEASE · 1 SUPPRESSED`.
 - **Corner labels.** Top-left `HEALTHSCAPE` (13px). Top-right line 1: `{{measure.label}} · CRUDE · {{year}} BRFSS · PLACES 2025`; line 2 (50%): `AREA = ADULTS · BRIGHTER = MORE ADULTS REPORT IT`.
@@ -481,8 +488,8 @@ The shared horizontal story deck: D cards 360x620 (8px gap, active centred at x 
 |---|---|
 | 0.08 | **Beds per 1,000.** The disc (PEOPLE) relights with `counties.beds_per_1000` (POS, OBSERVED) on the violet ramp by its own deciles (DR-6). Counties with `beds_total = 0` are **unlit** with no hatch (`NO ACTIVE HOSPITAL IN THIS COUNTY`, a real zero); CT (`beds_status 1`) takes the sparse hatch with `NOT ASSIGNABLE TO A COUNTY`. Ledger: `{{in_scope_beds}} BEDS IN {{in_scope_hospitals}} HOSPITALS · {{counties_zero}} COUNTIES WITH NONE · TOTAL BEDS, NOT STAFFED BEDS` |
 | 0.32 | **The week strip** (state level, OBSERVED): under the disc (D) or above it (M), one row: the selected state's NHSN `occupied / beds` per week as a row of 8px squares lit by occupancy (never a line chart), with the two `meta.series_breaks` drawn as 8px gaps labelled `VOLUNTARY REPORTING` and `MANDATE RESUMES`. Default state from DR-6. `STATE LEVEL ONLY: NHSN DOES NOT PUBLISH COUNTIES` |
-| 0.55 | **The Ward** (G4, SIMULATED). The Tissue dims to 12%; a smaller disc of `c` equal bed cells (default `capacity_model.defaults.c`) forms in front of it by division (the S00 grammar at small scale). Lit cells = mean occupied beds (`occupancy x c`); the scenario's added load (`surge`) lights further cells with a violet hatch; the expected queue (`lq`, rounded) appears as hollow dashed cells **outside the rim** in a short arc. Readouts: `OFFERED LOAD {{a}} ERLANGS · ρ {{rho}} · P(WAIT) {{p_wait}} · MEAN WAIT {{wq_over_los}} x LENGTH OF STAY` |
-| 0.80 | **Push it.** The SURGE slider is live; the ward relights per value; past ρ ≥ 1 the status reads `UNSTABLE QUEUE: ρ ≥ 1, THE WAIT GROWS WITHOUT LIMIT` (warning colour) and the queue arc shows `+{{lq}}` text only (no infinite cells) |
+| 0.55 | **The Ward** (G4, SIMULATED). The Tissue dims to 12%; a smaller disc of `c` equal bed cells (default `capacity_model.defaults.c`) forms in front of it by division (the S00 grammar at small scale). Lit cells = mean occupied beds (`occupancy x c`); the scenario's added load (`surge`) lights further cells with a violet hatch; the expected queue (`lq`, rounded) appears as hollow dashed square cells in a **straight row beside the Ward** (D: a horizontal row starting 32px right of the Ward's rightmost point at its centre height, wrapping to a second row; M: a row under the Ward), at most 20 cells, then `+{{n}}` text. Nothing is ever placed on or along the rim. Readouts: `OFFERED LOAD {{a}} ERLANGS · ρ {{rho}} · P(WAIT) {{p_wait}} · MEAN WAIT {{wq_over_los}} x LENGTH OF STAY` |
+| 0.80 | **Push it.** The SURGE slider is live; the ward relights per value; past ρ ≥ 1 the status reads `UNSTABLE QUEUE: ρ ≥ 1, THE WAIT GROWS WITHOUT LIMIT` (warning colour) and the queue row stops at 20 cells and shows `+{{lq}}` text only (no infinite cells) |
 
 - **Data:** `counties.{beds_*, beds_status}`, `states.nhsn`, `capacity_series`, `meta.series_breaks`, `capacity_model.{defaults, presets, hospital_size_quantiles, state_baseline_occupancy, limitations, scale_note, no_individual_advice}`, browser Erlang-C (parity against `capacity_test_vectors`), DR-7.
 - **Insight.** Beds are unevenly placed, and a ward that runs near full has a waiting time that grows sharply, not linearly, as the last beds fill.
@@ -621,7 +628,7 @@ Twelve interactions; seven are driven by visitor-set analytical parameters (P).
 - **State:** `{c, occupancy, surge, los_days}`.
 - **Permitted values:** from `capacity_model.defaults` and `presets`, ranges in DR-7.
 - **Computation:** TypeScript Erlang-C (log-space recursion for large c), the same formulas as `capacity_model.formulas`.
-- **Visual output:** lit, surge-hatched and waiting cells; readouts; unstable state.
+- **Visual output:** lit and surge-hatched bed cells, the straight waiting row beside the Ward; readouts; unstable state.
 - **Keyboard:** sliders are `input type="range"` with visible values; presets a radio group.
 - **Reduced motion:** instant relight.
 - **Test:** all `capacity_test_vectors` pass within `tolerance_abs` / `tolerance_rel` (Vitest and Playwright); `wq_over_los` invariant to LOS; at ρ ≥ 1 `stable = false` and no finite wait is printed; `no_individual_advice` visible.
@@ -757,7 +764,7 @@ EXISTS means the field is in a committed schema (`71ea11d`). DR means a data req
 I fail the build on review if any of these is true:
 
 1. **Any section reads as a choropleth dashboard.** A US-shaped map as a scene, a basemap, real county or state boundary strokes, zoom or pan buttons, a gradient legend bar, a KPI tile row, a framed chart with gridlines, or a solid sidebar panel. The S06 week strip fails if it becomes a line chart or grows axes.
-2. **The Tissue becomes someone else's form or a library chart.** Any of: an outline or outer stroke; rings, concentric bands or guide circles; ticks or marks on the circumference; nodes, dots, grains or point marks; chords; radial lines, wedges, petals or spokes; rotation or angular encoding; a sweep; square cells or any two-direction grid; sphere shading, a limb or a terminator; a smooth glow disc; vertical or horizontal bars; a horizontal cut; convex state territories (the Voronoi-treemap look); round bubble cells (the circle-pack look).
+2. **The Tissue becomes someone else's form or a library chart.** Any of: an outline or outer stroke; rings, concentric bands or guide circles; ticks or marks on the circumference; nodes, dots, grains or point marks; chords; radial lines, wedges, petals or spokes; rotation or angular encoding; a sweep; square cells or any two-direction grid; sphere shading, a limb or a terminator; a smooth glow disc; vertical or horizontal bars; a horizontal cut; convex state territories (the Voronoi-treemap look); round bubble cells (the circle-pack look); any mark placed on, around or along the outside of the rim (the Ward's queue is a straight row, never an arc).
 3. **Absence is filled.** Any lit cell with `status ≠ 0`; any EB value drawn where raw is null; any neighbour, state or national value standing in for a missing one; status 1 and status 2 drawn alike; `wide_ci` cells hidden or unhatched.
 4. **Types or weights mixed.** Crude and age-adjusted in one view, legend, correlation, tooltip or difference; AGE-ADJUSTED available under PEOPLE; a type change animated as a tween.
 5. **Smoothed replaces raw.** A smoothed value without its DERIVED chip and the raw value beside it in the inspector; the Aqua and Violet ramps not luminance-matched (each stop within 0.05 contrast units); smoothed values in the Violet ramp.

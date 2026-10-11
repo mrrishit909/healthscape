@@ -36,7 +36,7 @@ Author: Creative Director (task P08-CD-001), 2026-10-11.
    | Absences *open* in place (black, then hatch) | a measure that the release does not cover there |
    | Bed cells *light* one by one, waiting cells *gather outside the rim* | offered load and the queue (SIMULATED) |
 
-2. **In place. Never around, never away.** Cells never translate across the disc, never rotate, never orbit, never fly to a plane and never unfold. The disc's silhouette is a circle in every frame (the PEOPLE warp keeps the boundary). The only things that cross the rim are the Ward's waiting cells, and they stay in a short arc just outside it.
+2. **In place. Never around, never away.** Cells never translate across the disc, never rotate, never orbit, never fly to a plane and never unfold. The disc's silhouette is a circle in every frame (the PEOPLE warp keeps the boundary). Nothing is ever placed on or along the rim: the Ward's waiting cells sit in a straight row beside it.
 3. **Two motion modes,** from the reference:
    - **Scrubbed.** A pure function of scroll progress, reversible and stateless: G-state camera moves, card decks, word reveals, the S01 headline shrink, the S08 return.
    - **Stepped.** A threshold triggers a timed, retargetable transition: S03a measures, S03b reweigh and cut, S04 states, S05 pairs, S06 states, argument cards, the echo.
@@ -118,7 +118,7 @@ Reuse the shared shell (`site/src/motion`, `scroll`, loader, nav) as ported thro
 - **Positions.** `pos = mix(p_places, p_people, ease(uWeightT))` per vertex. If DR-1 supplies a midpoint layout, the path is a quadratic Bézier through it (no fold-over).
 - **A transition** is `{kind, from, to, duration, ease}` on one of four channels (`weight`, `data`, `hue`, `cut`), each a scalar uniform. Channels are independent but the scene rules forbid combining `weight` and `cut`, and `data` and `cut`, in one step.
 - **Retargeting.** A new target mid-flight starts from the current scalar; for `data`, the current blended ramp positions are baked into a new `from` texture (one 3,144-texel upload, about 0.1ms) before retargeting.
-- **The Ward** (`src/ward/`). A precomputed set of equal-area centroidal tessellations of the unit disc for each preset c (DR-7; computed offline like DR-1, or in the client once per c with a 30-iteration raster Lloyd on a 256² grid in a worker, ≤ 40ms, cached). Rendered with the same shader and a per-bed data texture: lit (occupied), lit + hatch (surge increment), dark. Waiting cells are separate instanced quads in a 50 deg arc outside the rim at r = 1.06R.
+- **The Ward** (`src/ward/`). A precomputed set of equal-area centroidal tessellations of the unit disc for each preset c (DR-7; computed offline like DR-1, or in the client once per c with a 30-iteration raster Lloyd on a 256² grid in a worker, ≤ 40ms, cached). Rendered with the same shader and a per-bed data texture: lit (occupied), lit + hatch (surge increment), dark. Waiting cells are separate instanced squares in a straight row beside the Ward (D: to its right at centre height; M: under it), never on or along the rim.
 
 ## 5. Animation specifications
 
@@ -190,8 +190,8 @@ Entering S05: relight to the agreement texture (two levels) in 600ms; pair chang
 
 ### 5.10 The Ward (S06 steps 3-4, THE SLIDE calculator)
 
-- **Formation** (step 3): the Tissue dims to 12% (350ms); the Ward appears at G4 as an undivided disc (300ms), divides into c cells (seams dip, 500ms), then cells light in bed-index order up to `round(occupancy x c)` over 600ms; the surge increment lights with its hatch (350ms); waiting cells appear in the outside arc one by one (40ms each, max 20 drawn, then `+n` text).
-- **Slider change:** the number of lit cells steps to the new value (cells beyond the change light or darken, 600ms smooth across the changed range); readouts tween 600ms. Status line swaps first (200ms) to `UNSTABLE QUEUE` when ρ ≥ 1: the outside arc stops at 20 cells and holds; the readouts print `NO FINITE WAIT`.
+- **Formation** (step 3): the Tissue dims to 12% (350ms); the Ward appears at G4 as an undivided disc (300ms), divides into c cells (seams dip, 500ms), then cells light in bed-index order up to `round(occupancy x c)` over 600ms; the surge increment lights with its hatch (350ms); waiting cells appear in the straight row one by one, left to right (40ms each, max 20 drawn, then `+n` text).
+- **Slider change:** the number of lit cells steps to the new value (cells beyond the change light or darken, 600ms smooth across the changed range); readouts tween 600ms. Status line swaps first (200ms) to `UNSTABLE QUEUE` when ρ ≥ 1: the waiting row stops at 20 cells and holds; the readouts print `NO FINITE WAIT`.
 - **Exit:** the Ward fuses (seams close 500ms) and fades (300ms) as the Tissue returns to 100% (800ms).
 - **Reduced motion:** instant states.
 
