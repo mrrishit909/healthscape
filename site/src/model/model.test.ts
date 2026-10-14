@@ -134,3 +134,28 @@ describe("Erlang-C queue parity (capacity_test_vectors.json)", () => {
     });
   }
 });
+
+import { prepare } from "../graphics/tissue";
+describe("tissue preparation", () => {
+  const prep = prepare(layout);
+  it("finds Census region borders in both weightings", () => {
+    expect(prep.regionEdges.PEOPLE.length / 4).toBeGreaterThan(40);
+    expect(prep.regionEdges.PLACES.length / 4).toBeGreaterThan(40);
+  });
+  it("state outlines enclose the disc", () => {
+    for (const w of ["PEOPLE", "PLACES"] as const) {
+      let tot = 0;
+      for (let s = 0; s < 51; s++) {
+        const a = layout.stateStart[s]!, b = layout.stateStart[s + 1]!;
+        let area = 0;
+        for (let k = a; k < b; k++) {
+          const p = layout.stateRing[k]!, q = layout.stateRing[k + 1 < b ? k + 1 : a]!;
+          area += layout.stateX[w][p]! * layout.stateY[w][q]! - layout.stateX[w][q]! * layout.stateY[w][p]!;
+        }
+        tot += area / 2;
+      }
+      expect(tot / Math.PI).toBeGreaterThan(0.99);
+      expect(tot / Math.PI).toBeLessThan(1.01);
+    }
+  });
+});

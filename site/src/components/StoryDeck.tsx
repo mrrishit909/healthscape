@@ -5,7 +5,8 @@ import { getProgress, jumpTo } from "../scroll/engine";
 import { clamp } from "../lib/math";
 import { easeSymmetric } from "../motion/ease";
 import { windowed } from "../motion/progress";
-import { currentClass } from "../graphics/canvas";
+import { classOf } from "../app/geometry";
+const currentClass = () => classOf(document.documentElement.clientWidth);
 import { motionEnabled } from "../state/motion";
 
 export type DeckCard = Omit<StoryCardProps, "index" | "count" | "active" | "onSelect" | "visual"> & {
