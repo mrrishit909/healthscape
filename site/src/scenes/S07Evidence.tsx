@@ -6,7 +6,7 @@ import { CORR, CAPACITY } from "../app/artifacts";
 import { useData } from "../app/data";
 import { setView, DEFAULT_VIEW } from "../app/view";
 import type { SceneDef } from "../app/scenes";
-import { SourceFoot, useSteps } from "./common";
+import { useSteps } from "./common";
 
 /** S07 Evidence: the argument stack, seven objections and answers (VISUAL_DESIGN S07). */
 export function S07Evidence({ def }: { def: SceneDef }) {
@@ -28,7 +28,7 @@ export function S07Evidence({ def }: { def: SceneDef }) {
     { q: "WILL I WAIT FOR A BED?", a: <>{(cp?.no_individual_advice ?? "").toUpperCase()}</>, tag: <HonestyChip tag="SIMULATED" detail="ERLANG-C · NOT A FORECAST" /> },
     { q: "WHO STANDS BEHIND THIS?", a: <><ul className="attr">{d.meta.sources.slice(0, 4).map((s) => <li key={s.id}>{s.attribution.toUpperCase()}</li>)}</ul>NO ENDORSEMENT BY ANY SOURCE IS IMPLIED.</>, tag: <HonestyChip tag="OBSERVED" /> },
   ] : [];
-  const shown = ex.slice(0, n);
+  const shown = ex.slice(Math.max(0, n - 4), n);
   return (
     <Track id={def.id} height={def.track} landing={def.landing} className="scene scene-evidence">
       <p className="scene-kicker s07-kicker">EVIDENCE · 7 OBJECTIONS</p>
@@ -44,7 +44,6 @@ export function S07Evidence({ def }: { def: SceneDef }) {
           );
         })}
       </div>
-      <SourceFoot />
     </Track>
   );
 }

@@ -57,4 +57,4 @@ export function Column({ children, className = "" }: { children: ReactNode; clas
 }
 /** the lower block of a scene column: inline on D, a scrim panel above the nav on T and M (text never sits on cells) */
 export function Lower({ children }: { children: ReactNode }) { return <div className="scene-lower">{children}</div>; }
-export const SourceFoot = () => <p className="scene-foot mono-label">CDC PLACES 2025 RELEASE · CENSUS PEP 2025 · CMS POS Q2 2026 · CDC NHSN · MODEL-BASED ESTIMATES, NOT COUNTS</p>;
+export const SourceFoot = () => <p className="scene-foot mono-label">SOURCES: CDC PLACES · CENSUS PEP · CMS POS · CDC NHSN</p>;

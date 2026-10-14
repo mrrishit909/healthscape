@@ -19,6 +19,7 @@ export function AddressLayer() {
   const cards = useRef<HTMLDivElement>(null);
   const compact = useRef<HTMLParagraphElement>(null);
   const chip = useRef<HTMLDivElement>(null);
+  const statement = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLElement | null>(null);
   useEffect(() => { head.current = document.querySelector<HTMLElement>("h1[data-hero]"); }, []);
   useProgress("address", (p) => {
@@ -32,6 +33,7 @@ export function AddressLayer() {
     if (ledger.current) ledger.current.style.opacity = String(1 - windowed(p, 0, 0.3) * m);
     if (compact.current) compact.current.style.opacity = String(motion ? windowed(p, 0.15, 0.4) : 0);
     if (chip.current) chip.current.style.opacity = String(motion ? 1 - windowed(p, 0.2, 0.45) : 1);
+    if (statement.current) statement.current.style.opacity = String(motion ? windowed(p, 0.3, 0.4) : 1);
     if (cards.current) {
       const c = windowed(p, 0.6, 1);
       cards.current.style.opacity = String(motion ? c : 1);
@@ -68,7 +70,7 @@ export function AddressLayer() {
         </div>
       ) : null}
       {L ? <p className="s01-compact" ref={compact}>{L.states.join(", ")} NOT IN THIS RELEASE · {L.suppressed} SUPPRESSED · {L.wide} WIDE INTERVAL</p> : null}
-      <div className="s01-statement">
+      <div className="s01-statement" ref={statement}>
         <WordReveal text="One question, asked of every county." as="h2" className="serif s01-title" mode={{ kind: "scrub", track: "address", from: 0.35, to: 0.75 }} />
       </div>
       {d ? (

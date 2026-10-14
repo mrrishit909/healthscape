@@ -65,6 +65,7 @@ export function S02Estimates({ def }: { def: SceneDef }) {
           </>
         )}</ArtifactStatus>
         <ul className="attr">{d.meta.sources.slice(0, 4).map((s) => <li key={s.id} className="mono-label">{s.attribution.toUpperCase()}</li>)}</ul>
+        <p className="attr-short mono-label">SOURCES: {d.meta.sources.slice(0, 4).map((s) => s.name.split(/[,(]/)[0]!.toUpperCase()).join(" · ")}</p>
       </div>,
       tag: <HonestyChip tag="OBSERVED" detail="DERIVED LEDGER" />,
     },

@@ -131,8 +131,8 @@ export function Slide({ def }: { def: SceneDef }) {
             <p className="caveat mono-label">{(cap.status === "ready" ? cap.data.no_individual_advice : "THIS SCENARIO IS ABOUT SYSTEMS, NOT PEOPLE.").toUpperCase()}</p>
           </div>
         </details>
-        </div>
         <SourceFoot />
+        </div>
       </div>
     </Track>
   );
