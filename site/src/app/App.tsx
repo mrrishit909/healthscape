@@ -8,6 +8,19 @@ import { useIntro } from "./useIntro";
 import { load } from "./data";
 import { TissueLayer } from "./TissueLayer";
 import { AddressLayer } from "./AddressLayer";
+import { S02Estimates } from "../scenes/S02Estimates";
+import { S03aPeople, S03bPlaces } from "../scenes/S03Mechanism";
+import { S04Small } from "../scenes/S04Small";
+import { S05Together } from "../scenes/S05Together";
+import { S06Beds } from "../scenes/S06Beds";
+import { S07Evidence } from "../scenes/S07Evidence";
+import { Slide } from "../scenes/Slide";
+import { S08Closing } from "../scenes/S08Closing";
+import { Inspector } from "../scenes/Inspector";
+
+const SCENE_COMPONENTS: Record<string, (p: { def: SceneDef }) => React.ReactNode> = {
+  estimates: S02Estimates, people: S03aPeople, places: S03bPlaces, small: S04Small, together: S05Together, beds: S06Beds, evidence: S07Evidence, slide: Slide,
+};
 
 function Placeholder({ s }: { s: SceneDef }) {
   return (
@@ -42,7 +55,12 @@ export function App() {
         onSkip={intro.skip}
         onReplay={intro.replay}
       />
-      {SCENES.slice(1).map((s) => <Placeholder key={s.id} s={s} />)}
+      {SCENES.slice(1).map((s) => {
+        if (s.id === "closing") return <S08Closing key={s.id} def={s} onReplay={intro.replay} />;
+        const C = SCENE_COMPONENTS[s.id];
+        return C ? <C key={s.id} def={s} /> : <Placeholder key={s.id} s={s} />;
+      })}
+      <Inspector />
     </>
   );
 }

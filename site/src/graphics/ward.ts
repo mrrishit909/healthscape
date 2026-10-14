@@ -24,7 +24,7 @@ export function drawWard(ctx: CanvasRenderingContext2D, w: WardDraw, hatch: Canv
   const u = wardUnit(rings) * w.R;
   ctx.save();
   ctx.globalAlpha = w.alpha;
-  const gap = Math.max(0.6, w.R / 260);
+  const gap = Math.max(1.4, w.R / 150);
   for (let i = 0; i < cells.length; i++) {
     const q = cells[i]!;
     ctx.beginPath();
@@ -34,15 +34,20 @@ export function drawWard(ctx: CanvasRenderingContext2D, w: WardDraw, hatch: Canv
     ctx.arc(w.cx, w.cy, Math.max(0, r0), q.a1 - da, q.a0 + da, true);
     ctx.closePath();
     const occupied = i < w.lit, extra = i >= w.lit && i < w.lit + w.added;
-    ctx.fillStyle = occupied ? "#E5DFFD" : extra ? "#E5DFFD" : "rgba(255,255,255,0.06)";
+    ctx.fillStyle = occupied ? "#E5DFFD" : extra ? "#E5DFFD" : "rgba(255,255,255,0.05)";
     ctx.fill();
+    if (!occupied && !extra) { ctx.strokeStyle = "rgba(164,124,246,0.45)"; ctx.lineWidth = 1; ctx.stroke(); }
     if (extra && hatch) { ctx.fillStyle = hatch; ctx.fill(); ctx.globalAlpha = w.alpha * 0.55; ctx.fillStyle = "#690DE2"; ctx.fill(); ctx.globalAlpha = w.alpha; }
   }
-  // the queue: hollow dashed squares in a straight row beside the Ward (never on the rim)
+  // the queue: hollow dashed squares in a straight row beside the Ward (under it where the frame has no room to its right), never on the rim
   const side = Math.max(10, Math.min(22, w.R / 9));
-  const x0 = w.cx + w.R + 32, y0 = w.cy - side / 2;
+  const vw = typeof innerWidth === "number" ? innerWidth : 1440;
+  const right = w.cx + w.R + 32;
+  const beside = right + 6 * (side + 6) < vw - 16;
+  const per = beside ? Math.max(1, Math.floor((vw - right - 24) / (side + 6))) : Math.max(1, Math.floor((w.R * 2) / (side + 6)));
+  const x0 = beside ? right : w.cx - (Math.min(w.queue, per) * (side + 6)) / 2;
+  const y0 = beside ? w.cy - side / 2 : w.cy + w.R + 18;
   ctx.strokeStyle = "rgba(255,255,255,0.85)"; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]);
-  const per = Math.max(1, Math.floor((Math.max(40, (typeof innerWidth === "number" ? innerWidth : 1440) - x0 - 24)) / (side + 6)));
   for (let q = 0; q < w.queue; q++) {
     const row = Math.floor(q / per), col = q % per;
     ctx.strokeRect(x0 + col * (side + 6), y0 + row * (side + 6), side, side);

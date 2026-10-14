@@ -55,6 +55,9 @@ export function cellsInput(d: Data): CellsInput {
   return { n: d.counties.n, beds_total: d.counties.beds_total, beds_per_1000: d.counties.beds_per_1000, beds_status: d.counties.beds_status, fips: d.counties.fips, state: d.counties.state, bedsDeciles: deciles, movers };
 }
 
+/** the drawn disc and ward, for the e2e collision walk (read-only) */
+export const tissueGeom = { cx: 0, cy: 0, R: 0, alpha: 1, ward: null as null | { cx: number; cy: number; R: number } };
+
 let wardPattern: CanvasPattern | null = null;
 function wardHatch(ctx: CanvasRenderingContext2D) {
   if (wardPattern) return wardPattern;
@@ -97,6 +100,9 @@ export function TissueLayer() {
   const morph = useRef(0);
   const lit = useRef<Float32Array | null>(null);
   const hit = useRef({ cx: 0, cy: 0, R: 1, w: "PEOPLE" as Weighting });
+  const dataRef = useRef<Data | null>(null);
+  const styleRef = useRef<CellStyle | null>(null);
+  useEffect(() => { dataRef.current = data; styleRef.current = style; dirty.current++; }, [data, style]);
 
   useEffect(() => {
     const cv = ref.current!;
@@ -138,6 +144,7 @@ export function TissueLayer() {
       if (key === sig && !animating) return;
       sig = key;
       hit.current = { cx: next.cx, cy: next.cy, R: next.R, w: wt >= 0.5 ? "PLACES" : "PEOPLE" };
+      Object.assign(tissueGeom, { cx: next.cx, cy: next.cy, R: next.R, alpha: next.alpha, ward: vv.ward && target.ward ? { cx: target.ward.c[0], cy: target.ward.c[1], R: target.ward.R } : null });
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const flatAlpha = playing ? clamp((t - 300) / 200) : 1;
       const d = dataRef.current, st = styleRef.current;
@@ -191,7 +198,7 @@ export function TissueLayer() {
       const lensP = lensReady(peek(viewRef.current.measure));
       const L = lensP ? lensP[viewRef.current.type] : null;
       const surface = viewRef.current.surface;
-      let val = "";
+      let val: string;
       if (surface === "beds") val = d.counties.beds_status[i] === 1 ? "BEDS NOT ASSIGNABLE TO A COUNTY" : d.counties.beds_total[i] === 0 ? "NO ACTIVE HOSPITAL IN THIS COUNTY" : `${d.counties.beds_per_1000[i]!.toFixed(1)} BEDS PER 1,000 ADULTS`;
       else if (s === 0 && L) val = `${(L.value[i]! / 10).toFixed(1)}%`;
       else val = s === 1 ? "NOT IN THIS RELEASE" : s === 2 ? "SUPPRESSED (UNDER 50 PEOPLE)" : "NO VALUE";
@@ -216,9 +223,6 @@ export function TissueLayer() {
     addEventListener("click", onClick);
     return () => { off(); removeEventListener("resize", size); removeEventListener("pointermove", throttled); removeEventListener("click", onClick); };
   }, []);
-  const dataRef = useRef<Data | null>(null);
-  const styleRef = useRef<CellStyle | null>(null);
-  useEffect(() => { dataRef.current = data; styleRef.current = style; dirty.current++; }, [data, style]);
 
   return (
     <>
