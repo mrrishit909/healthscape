@@ -1,6 +1,6 @@
-{"run":1,"preset":"mobile","perf":0.73,"a11y":1,"bp":1,"seo":1,"lcp_ms":1410,"fcp_ms":1230,"cls":0,"tbt_ms":1660,"uptime":"18:51  up 1 day, 10:26, 4 users, load averages: 14.09 7.67 6.19"}
-{"run":1,"preset":"desktop","perf":0.98,"a11y":1,"bp":1,"seo":1,"lcp_ms":404,"fcp_ms":359,"cls":0.01763703809157989,"tbt_ms":0,"uptime":"18:51  up 1 day, 10:26, 4 users, load averages: 15.76 8.35 6.45"}
-{"run":2,"preset":"mobile","perf":0.74,"a11y":1,"bp":1,"seo":1,"lcp_ms":1380,"fcp_ms":1230,"cls":0,"tbt_ms":1549,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 13.88 8.31 6.47"}
-{"run":2,"preset":"desktop","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":350,"fcp_ms":310,"cls":0,"tbt_ms":0,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 15.36 8.91 6.72"}
-{"run":3,"preset":"mobile","perf":0.58,"a11y":1,"bp":1,"seo":1,"lcp_ms":3464,"fcp_ms":1257,"cls":0,"tbt_ms":4420,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 14.78 9.10 6.82"}
-{"run":3,"preset":"desktop","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":331,"fcp_ms":288,"cls":0.00003647387633734189,"tbt_ms":0,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 12.12 8.78 6.75"}
+{"run":1,"preset":"mobile","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":1353,"fcp_ms":1244,"cls":0,"tbt_ms":24,"uptime":"19:03  up 1 day, 10:38, 4 users, load averages: 8.48 8.56 7.64"}
+{"run":1,"preset":"desktop","perf":0.99,"a11y":1,"bp":1,"seo":1,"lcp_ms":445,"fcp_ms":405,"cls":0.017770017747657654,"tbt_ms":0,"uptime":"19:03  up 1 day, 10:38, 4 users, load averages: 8.15 8.49 7.63"}
+{"run":2,"preset":"mobile","perf":0.99,"a11y":1,"bp":1,"seo":1,"lcp_ms":1712,"fcp_ms":1254,"cls":0.007678717285817435,"tbt_ms":6,"uptime":"19:03  up 1 day, 10:38, 4 users, load averages: 7.68 8.38 7.60"}
+{"run":2,"preset":"desktop","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":579,"fcp_ms":336,"cls":0,"tbt_ms":0,"uptime":"19:03  up 1 day, 10:38, 4 users, load averages: 6.98 8.19 7.55"}
+{"run":3,"preset":"mobile","perf":0.99,"a11y":1,"bp":1,"seo":1,"lcp_ms":1715,"fcp_ms":1253,"cls":0,"tbt_ms":5,"uptime":"19:04  up 1 day, 10:39, 4 users, load averages: 6.13 7.97 7.48"}
+{"run":3,"preset":"desktop","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":344,"fcp_ms":340,"cls":0.01770247353221813,"tbt_ms":0,"uptime":"19:04  up 1 day, 10:39, 4 users, load averages: 6.23 7.94 7.47"}
