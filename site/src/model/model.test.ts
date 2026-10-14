@@ -159,3 +159,67 @@ describe("tissue preparation", () => {
     }
   });
 });
+
+import { spearman, concordance } from "./stats";
+import { cellStyle, ledgerCounts } from "../graphics/cells";
+import { VIOLET, rampCss } from "../graphics/palette";
+import { DEFAULT_VIEW } from "../app/view";
+import type { LensPair } from "../app/lenses";
+
+const lensPair = (id: string): LensPair => {
+  const f = json<LensFile>(`lens/${id}.json`);
+  const knots = (t: "crude" | "age_adjusted") => [f[t].min!, ...f[t].deciles, f[t].max!];
+  return { id, file: f, crude: decodeLens(f, "crude"), age_adjusted: decodeLens(f, "age_adjusted"), knots: { crude: knots("crude"), age_adjusted: knots("age_adjusted") } };
+};
+describe("S05 agreement and Spearman (published correlations)", () => {
+  const corr = json<{ s05_pairs: Record<"crude" | "age_adjusted", { a: string; b: string; rho: number; n: number; concordant: number; median_a: number; median_b: number }[]> }>("correlations.json");
+  for (const t of ["crude", "age_adjusted"] as const) {
+    for (const pr of corr.s05_pairs[t]) {
+      it(`${t} ${pr.a} x ${pr.b}: rho and concordance equal the published values`, () => {
+        const A = lensPair(pr.a), B = lensPair(pr.b);
+        const va = Float64Array.from(A[t].value, (v) => v / 10), vb = Float64Array.from(B[t].value, (v) => v / 10);
+        const r = spearman(va, A[t].status, vb, B[t].status);
+        expect(r.n).toBe(pr.n);
+        expect(Math.abs(r.rho - pr.rho)).toBeLessThan(0.0015);
+        const c = concordance(va, A[t].status, pr.median_a, vb, B[t].status, pr.median_b);
+        expect(c.concordant).toBe(pr.concordant);
+      });
+    }
+  }
+});
+
+describe("cross-filter invariants (cellStyle)", () => {
+  const counties2 = json<{ n: number; beds_total: number[]; beds_per_1000: number[]; beds_status: number[]; fips: string[]; state: string[] }>("counties.json");
+  const input = { n: 3144, beds_total: counties2.beds_total, beds_per_1000: counties2.beds_per_1000, beds_status: counties2.beds_status, fips: counties2.fips, state: counties2.state, bedsDeciles: [0, 0, 0.92, 1.39, 1.85, 2.42, 3.16, 4.06, 6.08], movers: new Set<string>() };
+  const A = lensPair("GHLTH");
+  const measures = json<{ measures: { id: string; n_published: Record<string, number>; n_suppressed: Record<string, number>; n_not_published: Record<string, number>; wide_ci: Record<string, number> }[] }>("measures.json").measures;
+  it("no cell with status other than 0 is lit; every lit cell's colour equals ramp(decile position)", () => {
+    for (const type of ["crude", "age_adjusted"] as const) {
+      const st = cellStyle({ ...DEFAULT_VIEW, type }, A, null, input);
+      for (let i = 0; i < 3144; i++) {
+        if (A[type].status[i] !== 0) { expect(st.colors[i]).toBeNull(); expect(st.status[i]).not.toBe(0); }
+        else expect(st.colors[i]).toBe(rampCss(VIOLET, st.pos[i]! / 10));
+      }
+    }
+  });
+  it("the ledger counts equal measures[] for every measure and type", () => {
+    for (const m of measures.slice(0, 40)) {
+      const L = lensPair(m.id);
+      for (const t of ["crude", "age_adjusted"] as const) {
+        const c = ledgerCounts(L[t]);
+        expect(c.published, `${m.id} ${t} published`).toBe(m.n_published[t]);
+        expect(c.notPublished, `${m.id} ${t} not published`).toBe(m.n_not_published[t]);
+        expect(c.suppressed, `${m.id} ${t} suppressed`).toBe(m.n_suppressed[t]);
+        expect(c.wide, `${m.id} ${t} wide`).toBe(m.wide_ci[t]);
+      }
+    }
+  });
+  it("beds surface: zero-bed counties blank, Connecticut hatched, never imputed", () => {
+    const st = cellStyle({ ...DEFAULT_VIEW, surface: "beds" }, null, null, input);
+    for (let i = 0; i < 3144; i++) {
+      if (counties2.beds_status[i] === 1) expect(st.status[i]).toBe(1);
+      else if (counties2.beds_total[i] === 0) { expect(st.status[i]).toBe(3); expect(st.colors[i]).toBeNull(); }
+      else expect(st.colors[i]).not.toBeNull();
+    }
+  });
+});

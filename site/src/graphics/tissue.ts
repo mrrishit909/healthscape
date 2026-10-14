@@ -47,7 +47,7 @@ export interface DrawParams {
   /** per cell: colour css, or null = flat `flat` */ color: (string | null)[] | null; flat: string;
   /** per cell 0..1 light-on progress (relight), null = all on */ lit: Float32Array | null;
   status: Uint8Array | null; wide: Uint8Array | null; hatch: number;
-  alpha: number; bloom: boolean;
+  alpha: number; bloom: boolean; clear?: boolean;
 }
 
 const patterns = new Map<string, CanvasPattern>();
@@ -78,7 +78,7 @@ export function draw(ctx: CanvasRenderingContext2D, prep: TissuePrep, p: DrawPar
   const t = prep.layout[p.w];
   const { cx, cy, R } = p;
   ctx.setTransform(p.dpr, 0, 0, p.dpr, 0, 0);
-  ctx.clearRect(0, 0, width, height);
+  if (p.clear !== false) ctx.clearRect(0, 0, width, height);
   ctx.globalAlpha = p.alpha;
   const X = (i: number) => cx + t.x[i]! * R, Y = (i: number) => cy - t.y[i]! * R;
   if (p.bloom) {
@@ -110,7 +110,7 @@ export function draw(ctx: CanvasRenderingContext2D, prep: TissuePrep, p: DrawPar
         if (u > 0 && u < 1) { ctx.globalAlpha = p.alpha * u; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = p.alpha; }
       }
     }
-    if (p.hatch > 0 && p.status && st !== 0) {
+    if (p.hatch > 0 && p.status && (st === 1 || st === 2)) {
       ctx.globalAlpha = p.alpha * p.hatch;
       ctx.fillStyle = pattern(ctx, st === 1 ? "sparse" : "cross", p.dpr);
       ctx.fill();
