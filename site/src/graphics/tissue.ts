@@ -74,90 +74,104 @@ function pattern(ctx: CanvasRenderingContext2D, kind: "sparse" | "cross" | "wide
   return p;
 }
 
+/** Geometry as Path2D in unit-disc coordinates, built once per weighting: a draw is then a transform and fill calls. */
+interface Paths { cells: Path2D[]; outline: Path2D; states: Path2D; regions: Path2D }
+const pathCache = new WeakMap<Layout, Partial<Record<Weighting, Paths>>>();
+function pathsFor(prep: TissuePrep, w: Weighting): Paths {
+  let m = pathCache.get(prep.layout);
+  if (!m) { m = {}; pathCache.set(prep.layout, m); }
+  const have = m[w];
+  if (have) return have;
+  const L = prep.layout, t = L[w];
+  const cells: Path2D[] = [];
+  const outline = new Path2D();
+  for (let i = 0; i < t.n.length; i++) {
+    const s = t.start[i]!, e = t.start[i + 1]!;
+    const p = new Path2D();
+    p.moveTo(t.x[t.ring[s]!]!, t.y[t.ring[s]!]!);
+    for (let k = s + 1; k < e; k++) p.lineTo(t.x[t.ring[k]!]!, t.y[t.ring[k]!]!);
+    p.closePath();
+    cells.push(p);
+    outline.addPath(p);
+  }
+  const states = new Path2D();
+  const sx = L.stateX[w], sy = L.stateY[w];
+  for (let s = 0; s < 51; s++) {
+    const a = L.stateStart[s]!, b = L.stateStart[s + 1]!;
+    for (let k = a; k < b; k++) { const v = L.stateRing[k]!; if (k === a) states.moveTo(sx[v]!, sy[v]!); else states.lineTo(sx[v]!, sy[v]!); }
+    states.closePath();
+  }
+  const regions = new Path2D();
+  const re = prep.regionEdges[w];
+  for (let k = 0; k < re.length; k += 4) { regions.moveTo(re[k]!, re[k + 1]!); regions.lineTo(re[k + 2]!, re[k + 3]!); }
+  const out = { cells, outline, states, regions };
+  m[w] = out;
+  return out;
+}
+
 export function draw(ctx: CanvasRenderingContext2D, prep: TissuePrep, p: DrawParams, width: number, height: number) {
-  const t = prep.layout[p.w];
-  const { cx, cy, R } = p;
-  ctx.setTransform(p.dpr, 0, 0, p.dpr, 0, 0);
+  const P = pathsFor(prep, p.w);
+  const { cx, cy, R, dpr } = p;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (p.clear !== false) ctx.clearRect(0, 0, width, height);
   ctx.globalAlpha = p.alpha;
-  const X = (i: number) => cx + t.x[i]! * R, Y = (i: number) => cy - t.y[i]! * R;
   if (p.bloom) {
     // rim bloom: the disc blurred under itself (S00 and S08 only)
     ctx.save();
-    ctx.filter = `blur(${Math.round(24)}px)`;
+    ctx.filter = "blur(24px)";
     ctx.globalAlpha = 0.22 * p.alpha;
     ctx.fillStyle = p.flat; ctx.beginPath(); ctx.arc(cx, cy, R * 0.97, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
     ctx.globalAlpha = p.alpha;
   }
-  const n = t.n.length;
+  // unit disc -> device pixels, y up
+  const k = R * dpr;
+  ctx.setTransform(k, 0, 0, -k, cx * dpr, cy * dpr);
+  const px = 1 / k; // one device pixel in unit coordinates
+  const n = P.cells.length;
   const flat = p.flat;
+  const inv = new DOMMatrix([1 / k, 0, 0, -1 / k, 0, 0]);
+  const hatchPat = (kind: "sparse" | "cross" | "wide") => { const pt = pattern(ctx, kind, dpr); pt.setTransform(inv); return pt; };
+  const pats = p.hatch > 0 ? { sparse: hatchPat("sparse"), cross: hatchPat("cross"), wide: hatchPat("wide") } : null;
   for (let i = 0; i < n; i++) {
-    const s = t.start[i]!, e = t.start[i + 1]!;
-    ctx.beginPath();
-    ctx.moveTo(X(t.ring[s]!), Y(t.ring[s]!));
-    for (let k = s + 1; k < e; k++) ctx.lineTo(X(t.ring[k]!), Y(t.ring[k]!));
-    ctx.closePath();
+    const path = P.cells[i]!;
     const st = p.status ? p.status[i]! : 0;
     const col = p.color ? p.color[i] : null;
-    if (st !== 0 && p.lit) { ctx.fillStyle = "#000"; ctx.fill(); }
-    else if (st !== 0 && p.color) { ctx.fillStyle = "#000"; ctx.fill(); }
+    if (st !== 0) { ctx.fillStyle = "#000"; ctx.fill(path); }
     else {
       ctx.fillStyle = col ?? flat;
-      ctx.fill();
-      if (p.lit && col) { // light-on progress: unlit cells are the flat colour
+      ctx.fill(path);
+      if (p.lit && col) {
         const u = p.lit[i]!;
-        if (u > 0 && u < 1) { ctx.globalAlpha = p.alpha * u; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = p.alpha; }
+        if (u > 0 && u < 1) { ctx.globalAlpha = p.alpha * u; ctx.fillStyle = col; ctx.fill(path); ctx.globalAlpha = p.alpha; }
       }
     }
-    if (p.hatch > 0 && p.status && (st === 1 || st === 2)) {
+    if (pats && p.status && (st === 1 || st === 2)) {
       ctx.globalAlpha = p.alpha * p.hatch;
-      ctx.fillStyle = pattern(ctx, st === 1 ? "sparse" : "cross", p.dpr);
-      ctx.fill();
+      ctx.fillStyle = st === 1 ? pats.sparse : pats.cross;
+      ctx.fill(path);
       ctx.globalAlpha = p.alpha;
-    } else if (p.hatch > 0 && p.wide && p.wide[i] && st === 0) {
+    } else if (pats && p.wide && p.wide[i] && st === 0) {
       ctx.globalAlpha = p.alpha * p.hatch;
-      ctx.fillStyle = pattern(ctx, "wide", p.dpr);
-      ctx.fill();
+      ctx.fillStyle = pats.wide;
+      ctx.fill(path);
       ctx.globalAlpha = p.alpha;
     }
   }
-  // county seams: a dip in light (14% black over 1px), never a line
+  // county seams: a dip in light (14% black over 1 px), never a line
+  const small = R < 300;
   if (p.seamCounty > 0) {
-    ctx.beginPath();
-    for (let i = 0; i < n; i++) {
-      const s = t.start[i]!, e = t.start[i + 1]!;
-      ctx.moveTo(X(t.ring[s]!), Y(t.ring[s]!));
-      for (let k = s + 1; k < e; k++) ctx.lineTo(X(t.ring[k]!), Y(t.ring[k]!));
-      ctx.closePath();
-    }
-    ctx.strokeStyle = `rgba(0,0,0,${0.14 * p.seamCounty * (R < 300 ? 0.75 : 1)})`;
-    ctx.lineWidth = R < 300 ? 0.75 : 1;
-    ctx.stroke();
+    ctx.strokeStyle = `rgba(0,0,0,${0.14 * p.seamCounty * (small ? 0.75 : 1)})`;
+    ctx.lineWidth = (small ? 0.75 : 1) * px;
+    ctx.stroke(P.outline);
   }
   // state seams: an absence of light (black gaps), regions heavier first
-  const rw = R < 300 ? 1.5 : 2;
-  if (p.seamRegion > 0) {
-    const re = prep.regionEdges[p.w];
-    ctx.beginPath();
-    for (let k = 0; k < re.length; k += 4) { ctx.moveTo(cx + re[k]! * R, cy - re[k + 1]! * R); ctx.lineTo(cx + re[k + 2]! * R, cy - re[k + 3]! * R); }
-    ctx.strokeStyle = `rgba(0,0,0,${p.seamRegion})`; ctx.lineWidth = rw + 1.5; ctx.lineCap = "round"; ctx.stroke();
-  }
-  if (p.seamState > 0) {
-    const L = prep.layout, sx = L.stateX[p.w], sy = L.stateY[p.w];
-    ctx.beginPath();
-    for (let s = 0; s < 51; s++) {
-      const a = L.stateStart[s]!, b = L.stateStart[s + 1]!;
-      for (let k = a; k < b; k++) {
-        const v = L.stateRing[k]!;
-        const x = cx + sx[v]! * R, y = cy - sy[v]! * R;
-        if (k === a) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-    }
-    ctx.strokeStyle = `rgba(0,0,0,${p.seamState})`; ctx.lineWidth = rw; ctx.lineJoin = "round"; ctx.stroke();
-  }
+  const rw = (small ? 1.5 : 2) * px;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  if (p.seamRegion > 0) { ctx.strokeStyle = `rgba(0,0,0,${p.seamRegion})`; ctx.lineWidth = rw + 1.5 * px; ctx.stroke(P.regions); }
+  if (p.seamState > 0) { ctx.strokeStyle = `rgba(0,0,0,${p.seamState})`; ctx.lineWidth = rw; ctx.stroke(P.states); }
   // lamp: one luminous body, light from the upper left, falling to 68% at the far rim
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.save();
   ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
   const g = ctx.createRadialGradient(cx - 0.24 * R, cy - 0.28 * R, 0, cx - 0.24 * R, cy - 0.28 * R, 1.55 * R);

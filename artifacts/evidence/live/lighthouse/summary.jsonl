@@ -1,0 +1,6 @@
+{"run":1,"preset":"mobile","perf":0.73,"a11y":1,"bp":1,"seo":1,"lcp_ms":1410,"fcp_ms":1230,"cls":0,"tbt_ms":1660,"uptime":"18:51  up 1 day, 10:26, 4 users, load averages: 14.09 7.67 6.19"}
+{"run":1,"preset":"desktop","perf":0.98,"a11y":1,"bp":1,"seo":1,"lcp_ms":404,"fcp_ms":359,"cls":0.01763703809157989,"tbt_ms":0,"uptime":"18:51  up 1 day, 10:26, 4 users, load averages: 15.76 8.35 6.45"}
+{"run":2,"preset":"mobile","perf":0.74,"a11y":1,"bp":1,"seo":1,"lcp_ms":1380,"fcp_ms":1230,"cls":0,"tbt_ms":1549,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 13.88 8.31 6.47"}
+{"run":2,"preset":"desktop","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":350,"fcp_ms":310,"cls":0,"tbt_ms":0,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 15.36 8.91 6.72"}
+{"run":3,"preset":"mobile","perf":0.58,"a11y":1,"bp":1,"seo":1,"lcp_ms":3464,"fcp_ms":1257,"cls":0,"tbt_ms":4420,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 14.78 9.10 6.82"}
+{"run":3,"preset":"desktop","perf":1,"a11y":1,"bp":1,"seo":1,"lcp_ms":331,"fcp_ms":288,"cls":0.00003647387633734189,"tbt_ms":0,"uptime":"18:52  up 1 day, 10:27, 4 users, load averages: 12.12 8.78 6.75"}
