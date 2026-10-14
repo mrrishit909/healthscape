@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-motion="on">
+  <head>
+    <link rel="icon" type="image/svg+xml" href="/healthscape/favicon.svg" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>Healthscape</title>
+    <meta name="description" content="Healthscape: CDC PLACES model-based health estimates for 3,144 US counties, drawn as one disc of light where each county's area is its adults, with the missing counties left missing." />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/healthscape/assets/newsreader-opsz-400-site-CJDHvrCt.woff2" />
+    <script>
+      // Before first paint: motion preference (OS or in-site session override).
+      (function () {
+        var d = document.documentElement, o = null;
+        try { o = sessionStorage.getItem("sco.motion"); } catch (e) {}
+        var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+        d.setAttribute("data-motion", o === "on" || o === "off" ? o : rm ? "off" : "on");
+      })();
+    </script>
+    <script type="module" crossorigin src="/healthscape/assets/index-DdReN4d7.js"></script>
+    <link rel="stylesheet" crossorigin href="/healthscape/assets/index-B05zoGhD.css">
+  </head>
+  <body>
+    <main id="main">
+      <!-- S00/S01 is static HTML so the LCP headline paints before any JS (MOTION_SYSTEM 2). The Tissue canvas is a fixed layer behind it. -->
+      <section id="address" class="track track--pinned scene scene-address" aria-labelledby="hero-title" style="--track-h: 200vh" data-static-track>
+        <div class="stage">
+          <div class="stage-content" data-stage-content>
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <p class="wordmark" data-intro-corner>HEALTHSCAPE</p>
+            <h1 id="hero-title" class="hero-title wr" data-hero data-scene-heading tabindex="-1"><span class="wr-word">Health</span> <span class="wr-word">has</span> <span class="wr-word">an</span> <span class="wr-word">address.</span></h1>
+            <p class="sr-only" id="hero-alt">Animated introduction: one disc of light divides into four Census regions, fifty-one states and 3,144 counties. Each county's area is its adults, and each lights up with its estimate of adults reporting fair or poor health. Counties in Kentucky and Pennsylvania stay dark and hatched because they are not in this release.</p>
+            <div id="address-portal"></div>
+          </div>
+        </div>
+      </section>
+      <div id="root"></div>
+    </main>
+  </body>
+</html>
