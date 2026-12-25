@@ -52,6 +52,8 @@ def test_status_semantics(art):
 
 
 def test_raw_values_match(art):
+    if not (RAW / "places/places_county_2025.csv").exists():
+        pytest.skip("data/raw is gitignored; fetch it with the pipeline to run this test")
     import polars as pl
     raw = pl.read_csv(RAW / "places/places_county_2025.csv", infer_schema_length=0).filter(pl.col("LocationID") != "59").sample(n=300, seed=1)
     idx = {f: i for i, f in enumerate(art("counties")["fips"])}
@@ -132,6 +134,9 @@ def test_nhsn_series_breaks(art):
 
 
 def test_deterministic_rebuild():
+    from pipelines.common import INTERIM
+    if not (INTERIM / "places.parquet").exists():
+        pytest.skip("data/interim is gitignored; build it with the pipeline to run this test")
     from pipelines import extras, publish
     out = publish.build()
     extras.apply(out)

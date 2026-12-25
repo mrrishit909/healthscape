@@ -22,5 +22,8 @@ def test_pos_scope_accounting(ledger):
 def test_manifest_hashes_match_raw():
     import hashlib, json
     from pipelines.common import MANIFEST, ROOT
-    for f in json.loads(MANIFEST.read_text())["files"]:
+    files = json.loads(MANIFEST.read_text())["files"]
+    if not any((ROOT / f["path"]).exists() for f in files):
+        pytest.skip("data/raw is gitignored; fetch it with the pipeline to run this test")  # a partial set still fails
+    for f in files:
         assert hashlib.sha256((ROOT / f["path"]).read_bytes()).hexdigest() == f["sha256"], f["id"]
