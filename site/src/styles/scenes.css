@@ -52,7 +52,7 @@
   .wordmark { left: 16px; top: 16px; }
   .intro-corner { right: 16px; top: 16px; max-width: 60vw; font-size: 11px; }
   .intro-corner__b, .intro-corner__long { display: none; } .intro-corner__short { display: inline; }
-  .s00-chip { left: 16px; top: 172px; bottom: auto; }
+  .s00-chip { left: 16px; right: 16px; top: 172px; bottom: auto; } /* right edge too: its chip (max-width 100%) keeps the 16px margin */
   .ledger { left: 16px; top: auto; bottom: 108px; width: calc(100vw - 32px); padding: 8px 10px; }
   .ledger__row, .ledger__caveat { display: none; }
   .ledger__line { display: block; font-size: 11px; margin: 0; }
@@ -210,7 +210,7 @@ html[data-motion="off"] .sheet { animation: none; }
   .scene-col { padding: 48px 16px 0; }
   .scene-kicker { font-size: 10px; }
   .scene-title { font-size: 30px; }
-  .scene-lower { left: 12px; right: 12px; bottom: 72px; max-height: 40dvh; }
+  .scene-lower { left: 12px; right: 12px; bottom: 72px; max-height: 42dvh; } /* room for the phone chips' 1.25 line height: the last line stays inside the panel at rest */
   .s02-kicker, .s07-kicker { left: 16px; top: 40px; } .s07-title { left: 16px; top: 60px; font-size: 30px; } .argstack { left: 16px; top: 130px; width: calc(100vw - 32px); }
   .ex__a { margin-left: 10px; padding: 12px 14px; } .ex__a p { font-size: 12px; }
   .deck-vis .attr { display: none; } .deck-vis .attr-short { display: block; font-size: 10px; color: rgb(255 255 255 / 0.86); }

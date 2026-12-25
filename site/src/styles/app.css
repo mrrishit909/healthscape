@@ -165,7 +165,6 @@ html[data-motion="off"] .menu-panel { transition: none; }
 }
 @media (max-width: 767px) {
   .corner-btn { line-height: 1.1; }
-  .chip { max-width: calc(100vw - 32px); white-space: normal; line-height: 1.25; }
 }
 
 /* ---------- honesty chips ---------- */
@@ -174,6 +173,8 @@ html[data-motion="off"] .menu-panel { transition: none; }
   display: inline-flex; align-items: center; gap: 8px; padding: 8px; background: #ffffff1a; color: var(--tag);
   font: 400 13px / 1 var(--font-mono); letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap;
 }
+/* phone: wrap inside the screen with open line spacing; after the base rule so its font shorthand and nowrap do not win */
+@media (max-width: 767px) { .chip { max-width: calc(100vw - 32px); white-space: normal; line-height: 1.25; } }
 .chip__mark { width: 7px; height: 7px; flex: none; background: var(--tag); }
 .chip--derived { --tag: var(--tag-derived); }
 .chip--derived .chip__mark { background: transparent; box-shadow: inset 0 0 0 1.5px var(--tag); }
